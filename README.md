@@ -73,39 +73,37 @@ twiggy-genie/
 
 ## Getting Started
 
-```powershell
-# 1. Configure environment
-Copy-Item .env.example .env
-# Set DATABASE_URL and JWT_SECRET in .env
+To run Twiggy Genie locally:
 
-# 2. Backend & database
+**Backend**
+
+```bash
 cd backend
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
+.venv\Scripts\activate
 pip install -r requirements.lock
 alembic upgrade head
 python -m app.db.seed
-uvicorn app.main:app --host 127.0.0.1 --port 8000
+uvicorn app.main:app --reload
+```
 
-# 3. Frontend (new terminal)
+**Frontend** (in a separate terminal)
+
+```bash
 cd frontend
-Copy-Item .env.example .env.local
 npm ci
 npm run dev
 ```
 
-*(For local order progression, either run `python -m app.simulator` or set `ENABLE_IN_PROCESS_SIMULATOR=true`. On Windows, if Application Control blocks `psycopg_binary`, set `$env:PSYCOPG_IMPL='python'` and prepend PostgreSQL 18 `bin` to `PATH`. Optional local Postgres: `docker compose up -d db`.)*
-
-### Verification
-- **Backend** (from `backend/`): `ruff check app tests`, `mypy --config-file pyproject.toml app`, `pytest tests/test_mcp_client.py tests/test_discovery_intelligence.py tests/test_query_processor.py tests/test_production_config.py tests/test_in_process_simulator.py -v` (DB suites require isolated `TEST_DATABASE_URL`).
-- **Frontend** (from `frontend/`): `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`.
-
 ## Environment Variables
 
-See safe templates in [.env.example](.env.example), [backend/.env.example](backend/.env.example), and [frontend/.env.example](frontend/.env.example).
+Configure the required environment variables using the provided templates:
 
-- **Backend (required in production):** `APP_ENV=production`, `DATA_MODE=official`, `DATABASE_URL`, `JWT_SECRET`, `FRONTEND_ORIGIN`, `MCP_URL`, `LLM_PROVIDER` (`gemini` / `anthropic` / `openai_compatible`; `demo` is rejected in production), `LLM_MODEL`, and the matching API key (`GEMINI_API_KEY` or `LLM_API_KEY`).
-- **Frontend (required in production):** `VITE_API_BASE_URL` (exact Render HTTPS origin, no trailing slash). Never store secrets in `VITE_*` variables.
+- Root: `.env.example`
+- Backend: `backend/.env.example`
+- Frontend: `frontend/.env.example`
+
+Set the appropriate database, authentication, LLM provider and API credentials before running the application.
 
 ## MCP Tools / API Overview
 
@@ -124,14 +122,9 @@ Streamable HTTP endpoint at `/mcp` (Bearer JWT required on every request):
 
 ## Deployment
 
-Configured for cloud deployment (Docker support implemented; live build/runtime verification pending):
-- **Frontend:** Vercel (`frontend/vercel.json`, Root Directory `frontend`, set `VITE_API_BASE_URL`).
-- **Backend + MCP + In-Process Simulator:** Render Web Service using the root-level `Dockerfile` (`render.yaml`, build context `.`, `ENABLE_IN_PROCESS_SIMULATOR=true`, health check `/health/ready`, `APP_ENV=production`).
-- **Database:** Neon PostgreSQL (use the direct connection URL with `?sslmode=require` for `alembic upgrade head` and `python -m app.db.seed`; migrations do not run automatically on container startup).
-
-`docker-compose.yml` is strictly for optional local PostgreSQL development, not production deployment.
-
-*Operational notes:* Render sleeps after ~15 min idle (~30–60s cold start; the landing page wakes it via `GET /health/ready`), the in-process simulator pauses during sleep while Neon preserves pending orders, and in-memory rate limits reset on restart.
+- **Frontend:** Vercel
+- **Backend & MCP:** Render (Docker)
+- **Database:** Neon PostgreSQL
 
 ## Author
 
