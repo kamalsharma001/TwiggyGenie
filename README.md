@@ -52,7 +52,7 @@ flowchart LR
 | Database | PostgreSQL (`psycopg` 3) — Neon |
 | AI & Protocol | Provider-agnostic LLM abstraction, Official Python MCP SDK (Streamable HTTP) |
 | Auth & Security | Argon2id (`argon2-cffi`), HS256 JWT (`PyJWT`), server-side token revocation |
-| Hosting | Vercel (frontend), Render (backend, MCP & simulator) |
+| Hosting | Vercel (frontend), Render with Docker (backend, MCP & simulator) |
 
 ## Project Structure
 
@@ -65,8 +65,10 @@ twiggy-genie/
 ├── docs/                  # Architecture, API, MCP, security, testing & deployment guides
 ├── scripts/               # Dataset import & validation utilities
 ├── tests/                 # Root repository checks
-├── render.yaml            # Render Blueprint (API + MCP + in-process simulator)
-└── docker-compose.yml     # Local PostgreSQL only
+├── render.yaml            # Render Blueprint (Docker API + MCP + in-process simulator)
+├── Dockerfile             # Production backend container (python:3.12.9-slim)
+├── .dockerignore          # Excludes secrets, frontend, caches & local files
+└── docker-compose.yml     # Optional local PostgreSQL only (not production)
 ```
 
 ## Getting Started
@@ -122,10 +124,12 @@ Streamable HTTP endpoint at `/mcp` (Bearer JWT required on every request):
 
 ## Deployment
 
-Configured for cloud deployment:
+Configured for cloud deployment (Docker support implemented; live build/runtime verification pending):
 - **Frontend:** Vercel (`frontend/vercel.json`, Root Directory `frontend`, set `VITE_API_BASE_URL`).
-- **Backend + MCP + In-Process Simulator:** Render Web Service (`render.yaml`, Root Directory `backend`, `ENABLE_IN_PROCESS_SIMULATOR=true`, health check `/health/ready`, `APP_ENV=production`).
-- **Database:** Neon PostgreSQL (use the direct connection URL with `?sslmode=require` for `alembic upgrade head` and `python -m app.db.seed`; `preDeployCommand` is not configured).
+- **Backend + MCP + In-Process Simulator:** Render Web Service using the root-level `Dockerfile` (`render.yaml`, build context `.`, `ENABLE_IN_PROCESS_SIMULATOR=true`, health check `/health/ready`, `APP_ENV=production`).
+- **Database:** Neon PostgreSQL (use the direct connection URL with `?sslmode=require` for `alembic upgrade head` and `python -m app.db.seed`; migrations do not run automatically on container startup).
+
+`docker-compose.yml` is strictly for optional local PostgreSQL development, not production deployment.
 
 *Operational notes:* Render sleeps after ~15 min idle (~30–60s cold start; the landing page wakes it via `GET /health/ready`), the in-process simulator pauses during sleep while Neon preserves pending orders, and in-memory rate limits reset on restart.
 

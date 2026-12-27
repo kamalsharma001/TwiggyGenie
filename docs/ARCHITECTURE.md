@@ -13,7 +13,7 @@ The language model interprets intent and selects tools. The backend validates di
 ```mermaid
 flowchart LR
   User["Browser / User"] --> FE["React 19 + TypeScript + Vite\n(Vercel Hobby)"]
-  FE -- "REST + Bearer JWT" --> API["FastAPI + MCP /mcp\n+ In-Process Simulator\n(Render)"]
+  FE -- "REST + Bearer JWT" --> API["Docker Container on Render\nFastAPI + MCP /mcp\n+ In-Process Simulator"]
   ExtMCP["External MCP Client"] -- "Streamable HTTP + JWT" --> API
   API --> Router["Deterministic Query Processor\n(0 LLM for clear turns)"]
   Router --> Services["Catalog & Commerce Services\n(60s Raw Snapshot Cache)"]
@@ -45,8 +45,10 @@ twiggy-genie/
 ├── LICENSE
 ├── .gitignore
 ├── .env.example
-├── render.yaml                    # Render Blueprint (API + MCP + in-process simulator)
-├── docker-compose.yml             # Local PostgreSQL only
+├── render.yaml                    # Render Blueprint (Docker API + MCP + in-process simulator)
+├── Dockerfile                     # Production backend image (built from repo root)
+├── .dockerignore                  # Excludes secrets, frontend, tests, caches & local DBs
+├── docker-compose.yml             # Optional local PostgreSQL only (not production)
 ├── frontend/
 │   ├── public/images/dishes/      # 13 optimised local WebP dish & hero assets
 │   ├── src/                       # React 19 + TypeScript application
@@ -86,7 +88,8 @@ twiggy-genie/
 - **Selective LLM usage:** `backend/app/agent/query_processor.py` resolves clear searches, cheapest selection, price filters, cart view, and preview requests deterministically without invoking the external LLM.
 - **In-process authenticated tool executor:** Internal Genie turns call `service.run_local_tool()` against the authenticated request session with savepoint isolation (`local_tool_executor=True`), while external MCP clients continue using `/mcp`.
 - **60s raw catalogue snapshot cache:** Stores immutable restaurant/dish tuples only (`source` + `source_id` preserved). User-specific diet, allergen, price, ETA, and availability filtering always runs live; cart, preview, checkout pricing, orders, and token revocation are never cached.
-- **In-process order simulator:** `in_process_loop()` runs inside the Render web service when `ENABLE_IN_PROCESS_SIMULATOR=true`, using `with_for_update(skip_locked=True)` and `UNIQUE(order_id, to_status)` for safe restart/concurrency behavior.
+- **In-process order simulator:** `in_process_loop()` runs inside the Render Docker container when `ENABLE_IN_PROCESS_SIMULATOR=true`, using `with_for_update(skip_locked=True)` and `UNIQUE(order_id, to_status)` for safe restart/concurrency behavior.
+- **Production Docker packaging:** Built from the repository root (`.`) with `python:3.12.9-slim`, copying `backend/app/`, `backend/alembic/`, `backend/alembic.ini`, `config/cities.official.json`, and `data/official/` so `ROOT = Path(__file__).resolve().parents[3]` resolves to `/app`. Runs as non-root `appuser` with `WORKDIR /app/backend`. Database migrations are managed separately via `alembic upgrade head` and are never executed automatically on container startup. *(Live Docker build/runtime verification on Render is pending.)*
 
 ---
 

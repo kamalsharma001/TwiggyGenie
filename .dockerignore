@@ -1,0 +1,63 @@
+# Secrets & local environment files
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+
+# Version control & editor files
+.git
+.gitignore
+.vscode
+.idea
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python virtualenvs & caches
+**/.venv
+**/venv
+**/env
+**/__pycache__
+**/*.py[cod]
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
+**/.coverage
+**/htmlcov
+
+# Frontend & Node (not needed in backend image)
+frontend
+**/node_modules
+**/dist
+**/dist-ssr
+**/.vite
+
+# Documentation, tests, scripts, evaluation, archives & local DBs
+docs
+tests
+scripts
+backend/tests
+backend/evaluation
+backend/e2e.py
+backend/README.md
+README.md
+LICENSE
+render.yaml
+docker-compose.yml
+reports
+*.zip
+*.tar.gz
+*.tgz
+*.log
+*.db
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+tmp
+temp
+uploads
