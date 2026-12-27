@@ -1,0 +1,31 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  api:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: postgres:16
+        env: { POSTGRES_PASSWORD: ci-only }
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python -m unittest discover -s tests && python scripts/validate.py
+      - run: pip install -r requirements.txt
+        working-directory: backend
+      - run: ruff check . && mypy && pytest && alembic upgrade head && alembic check && python -m app.db.seed && python -m app.db.seed
+        working-directory: backend
+        env:
+          TEST_DATABASE_URL: postgresql://postgres:ci-only@localhost:5432/postgres
+          DATABASE_URL: postgresql://postgres:ci-only@localhost:5432/postgres
+  web:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: frontend } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci && npm run lint && npm test && npm run build

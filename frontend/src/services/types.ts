@@ -1,0 +1,9 @@
+export interface Profile { email: string; name: string; city: string; diet: string; allergens: string[]; address_line: string | null; postal_code: string | null; budget: number | null; latitude: number | null; longitude: number | null }
+export interface Restaurant { id: string; name: string; city: string; cuisine: string | null; rating: string | null; is_open: boolean; price_band: number | null; from_price_paise?: number; eta_minutes?: number | null }
+export interface Dish { id: string; name: string; price_paise: number; diet: string | null; jain_friendly: boolean | null; allergens: string[] | null; prep_minutes: number | null; eligible: boolean; block_reason: string | null }
+export interface Money { subtotal_paise: number; delivery_fee_paise: number; packaging_fee_paise: number; tax_paise: number; total_paise: number }
+export interface Cart extends Money { items: { item_id: string; name: string; quantity: number; unit_price_paise: number; block_reason: string | null }[] }
+export interface Preview extends Money { confirmation_id: string; restaurant: string; address: string; eta_minutes: number | null; applied_budget_paise: number | null; requires_high_value_approval: boolean }
+export interface Order { order_id: string; status: string; total_paise: number; eta_minutes: number | null; approval_id?: string; events?: { id: string; status: string; at: string }[] }
+export type FoundDish = Dish & { restaurant: { id: string; name: string; cuisine: string | null; is_open: boolean } };
+export interface OrderRow extends Money { order_id: string; status: string; restaurant: string; address: string | null; placed_at: string; eta_minutes: number | null; can_cancel: boolean; items: { name: string; quantity: number; unit_price_paise: number }[]; events: { id: string; status: string; at: string }[] }

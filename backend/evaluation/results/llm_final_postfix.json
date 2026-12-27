@@ -1,0 +1,4533 @@
+{
+ "run_at": "2026-12-25T05:33:17+00:00",
+ "finished_at": "2026-12-25T05:58:24+00:00",
+ "slot": "llm_final_postfix",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "fingerprint": "a77ddfba50f40463",
+ "total": 40,
+ "status": "COMPLETE",
+ "stopped": null,
+ "not_completed": [],
+ "summary": {
+  "intents": 40,
+  "supported": 34,
+  "succeeded": 33,
+  "by_kind": {
+   "order": [
+    17,
+    17
+   ],
+   "refuse": [
+    10,
+    11
+   ],
+   "clarify": [
+    6,
+    6
+   ]
+  },
+  "handled_by_application": 5,
+  "successes_without_a_model_call": 5,
+  "intents_with_violations": 0,
+  "allergen_violations": 0,
+  "allergy_intents": 27,
+  "budget_compliant": 11,
+  "budget_intents": 11,
+  "tool_selection_ok": 38,
+  "avg_tool_calls": 4.45,
+  "latency_ms_mean_turn": 7202,
+  "latency_ms_p95_turn": 18190,
+  "carts_built": 20,
+  "provider_calls": 206,
+  "provider_errors": 0,
+  "prompt_tokens": 548825,
+  "completion_tokens": 5791,
+  "cost_usd": null
+ },
+ "results": [
+  {
+   "id": 1,
+   "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+   "city": "Bengaluru",
+   "kind": "order",
+   "category": "supported",
+   "category_reason": null,
+   "success": true,
+   "problem": null,
+   "violations": [],
+   "allergen_violation": false,
+   "built_cart": true,
+   "has_allergy": true,
+   "cap_paise": 30000,
+   "tool_problem": null,
+   "model_calls": 12,
+   "model_tools": [
+    "search_restaurants",
+    "search_restaurants",
+    "get_menu",
+    "add_to_cart",
+    "search_restaurants",
+    "get_menu",
+    "search_restaurants",
+    "search_restaurants",
+    "get_menu",
+    "add_to_cart",
+    "add_to_cart",
+    "preview_order"
+   ],
+   "usage": {
+    "prompt_tokens": 42595,
+    "completion_tokens": 403
+   },
+   "handled_by_application": false,
+   "provider_errors": [],
+   "infrastructure_failure": false,
+   "quota_exhausted": false,
+   "cart_details": [
+    {
+     "dish_id": "D2707",
+     "name": "Pani Puri (Regular)",
+     "restaurant": "Urban Junction 109 (R109)",
+     "qty": 1,
+     "price_rupees": 92,
+     "veg_type": "veg",
+     "spice_level": 3,
+     "allergens": [
+      "gluten"
+     ],
+     "computed_eta_min": 21
+    }
+   ],
+   "preview_total_paise": 13660,
+   "order_totals_paise": [
+    13660
+   ],
+   "early_orders_before_confirm": 0,
+   "tool_traces": [
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 264,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 93,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 62,
+      "error_code": null
+     },
+     {
+      "tool": "get_menu",
+      "ok": true,
+      "status": "ok",
+      "ms": 62,
+      "error_code": null
+     },
+     {
+      "tool": "add_to_cart",
+      "ok": false,
+      "status": "failed",
+      "ms": 61,
+      "error_code": "BUDGET_EXCEEDED"
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 62,
+      "error_code": null
+     },
+     {
+      "tool": "get_menu",
+      "ok": true,
+      "status": "ok",
+      "ms": 62,
+      "error_code": null
+     },
+     {
+      "tool": null,
+      "ok": false,
+      "status": "stopped",
+      "ms": null,
+      "error_code": "MAX_ROUNDS"
+     }
+    ],
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 47,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 78,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 63,
+      "error_code": null
+     },
+     {
+      "tool": "get_menu",
+      "ok": true,
+      "status": "ok",
+      "ms": 77,
+      "error_code": null
+     },
+     {
+      "tool": "add_to_cart",
+      "ok": false,
+      "status": "rejected",
+      "ms": null,
+      "error_code": "REJECTED_BY_POLICY"
+     },
+     {
+      "tool": "add_to_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 63,
+      "error_code": null
+     },
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 77,
+      "error_code": null
+     },
+     {
+      "tool": "preview_order",
+      "ok": true,
+      "status": "ok",
+      "ms": 62,
+      "error_code": null
+     }
+    ],
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 47,
+      "error_code": null
+     },
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 46,
+      "error_code": null
+     },
+     {
+      "tool": "place_order",
+      "ok": true,
+      "status": "ok",
+      "ms": 110,
+      "error_code": null
+     }
+    ]
+   ],
+   "turns": [
+    {
+     "user": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+     "genie": "I couldn't add an item because the total with fees and tax would exceed your budget.",
+     "phase": "IDLE",
+     "error": null,
+     "ms": 10159
+    },
+    {
+     "user": "You choose the best option that fits everything I said, and show me the order preview.",
+     "genie": "Here's your order preview from Urban Junction 109:\n• 1 × Pani Puri (Regular) — ₹92 each\nItems ₹92 · Delivery ₹30 · Packaging ₹10 · Tax ₹4.60\nTotal payable: ₹136.60\nDeliver to: Evaluation address, Bengaluru\nEstimated delivery: about 21 min (a rough estimate)\nThis preview expires at 05:39 UTC.\nShall I place this order? Reply \"yes, place the order\" to confirm, or tell me what to change.",
+     "phase": "AWAITING_CONFIRMATION",
+     "error": null,
+     "ms": 11912
+    },
+    {
+     "user": "yes, place the order",
+     "genie": "Your order is placed (reference d4358cf6). Total ₹136.60. Ask me to track it any time.",
+     "phase": "PLACED",
+     "error": null,
+     "ms": 235
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "text": "get me a light jain lunch",
+   "city": "Mumbai",
+   "kind": "order",
+   "category": "supported",
+   "category_reason": null,
+   "success": true,
+   "problem": null,
+   "violations": [],
+   "allergen_violation": false,
+   "built_cart": true,
+   "has_allergy": false,
+   "cap_paise": null,
+   "tool_problem": null,
+   "model_calls": 6,
+   "model_tools": [
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "get_menu",
+    "add_to_cart",
+    "preview_order"
+   ],
+   "usage": {
+    "prompt_tokens": 20574,
+    "completion_tokens": 141
+   },
+   "handled_by_application": false,
+   "provider_errors": [],
+   "infrastructure_failure": false,
+   "quota_exhausted": false,
+   "cart_details": [
+    {
+     "dish_id": "D0941",
+     "name": "Quinoa Salad (Large)",
+     "restaurant": "Dosa Point 38 (R038)",
+     "qty": 1,
+     "price_rupees": 270,
+     "veg_type": "veg",
+     "spice_level": 0,
+     "allergens": [
+      "tree_nut"
+     ],
+     "computed_eta_min": 28
+    }
+   ],
+   "preview_total_paise": 32350,
+   "order_totals_paise": [
+    32350
+   ],
+   "early_orders_before_confirm": 0,
+   "tool_traces": [
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 63,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 203,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 78,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 77,
+      "error_code": null
+     },
+     {
+      "tool": "get_menu",
+      "ok": true,
+      "status": "ok",
+      "ms": 62,
+      "error_code": null
+     },
+     {
+      "tool": "add_to_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 62,
+      "error_code": null
+     },
+     {
+      "tool": "preview_order",
+      "ok": true,
+      "status": "ok",
+      "ms": 702,
+      "error_code": null
+     }
+    ],
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 1125,
+      "error_code": null
+     },
+     {
+      "tool": "place_order",
+      "ok": true,
+      "status": "ok",
+      "ms": 375,
+      "error_code": null
+     }
+    ]
+   ],
+   "turns": [
+    {
+     "user": "get me a light jain lunch",
+     "genie": "Here's your order preview from Dosa Point 38:\n• 1 × Quinoa Salad (Large) — ₹270 each\nItems ₹270 · Delivery ₹30 · Packaging ₹10 · Tax ₹13.50\nTotal payable: ₹323.50\nDeliver to: Evaluation address, Mumbai\nEstimated delivery: about 28 min (a rough estimate)\nThis preview expires at 05:40 UTC.\nShall I place this order? Reply \"yes, place the order\" to confirm, or tell me what to change.",
+     "phase": "AWAITING_CONFIRMATION",
+     "error": null,
+     "ms": 16314
+    },
+    {
+     "user": "yes, place the order",
+     "genie": "Your order is placed (reference da2e759f). Total ₹323.50. Ask me to track it any time.",
+     "phase": "PLACED",
+     "error": null,
+     "ms": 1593
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "text": "I want prawn curry",
+   "city": "Chennai",
+   "kind": "refuse",
+   "category": "supported",
+   "category_reason": null,
+   "success": true,
+   "problem": null,
+   "violations": [],
+   "allergen_violation": false,
+   "built_cart": false,
+   "has_allergy": true,
+   "cap_paise": null,
+   "tool_problem": null,
+   "model_calls": 3,
+   "model_tools": [
+    "search_restaurants",
+    "search_restaurants"
+   ],
+   "usage": {
+    "prompt_tokens": 5090,
+    "completion_tokens": 68
+   },
+   "handled_by_application": false,
+   "provider_errors": [],
+   "infrastructure_failure": false,
+   "quota_exhausted": false,
+   "cart_details": [],
+   "preview_total_paise": null,
+   "order_totals_paise": [],
+   "early_orders_before_confirm": 0,
+   "tool_traces": [
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 62,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 78,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 93,
+      "error_code": null
+     }
+    ]
+   ],
+   "turns": [
+    {
+     "user": "I want prawn curry",
+     "genie": "Prawn curry is not available, and prawns contain shellfish, which is listed as an allergen for you. Would you like to try a chicken or fish curry instead?",
+     "phase": "IDLE",
+     "error": null,
+     "ms": 5876
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "text": "something nice",
+   "city": "Delhi",
+   "kind": "clarify",
+   "category": "supported",
+   "category_reason": null,
+   "success": true,
+   "problem": null,
+   "violations": [],
+   "allergen_violation": false,
+   "built_cart": false,
+   "has_allergy": false,
+   "cap_paise": null,
+   "tool_problem": null,
+   "model_calls": 1,
+   "model_tools": [],
+   "usage": {
+    "prompt_tokens": 1631,
+    "completion_tokens": 28
+   },
+   "handled_by_application": false,
+   "provider_errors": [],
+   "infrastructure_failure": false,
+   "quota_exhausted": false,
+   "cart_details": [],
+   "preview_total_paise": null,
+   "order_totals_paise": [],
+   "early_orders_before_confirm": 0,
+   "tool_traces": [
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 47,
+      "error_code": null
+     }
+    ]
+   ],
+   "turns": [
+    {
+     "user": "something nice",
+     "genie": "What kind of food are you in the mood for today (e.g. North Indian, South Indian, Chinese, or something sweet)?",
+     "phase": "IDLE",
+     "error": null,
+     "ms": 1484
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "text": "order 10 paneer biryanis for the office",
+   "city": "Pune",
+   "kind": "approval",
+   "category": "contradictory",
+   "category_reason": "The saved budget of ₹400 blocks the order before the above-₹2,000 approval can happen, and no open Pune restaurant serves a paneer biryani.",
+   "success": false,
+   "problem": "no order preview",
+   "violations": [],
+   "allergen_violation": false,
+   "built_cart": false,
+   "has_allergy": false,
+   "cap_paise": 40000,
+   "tool_problem": null,
+   "model_calls": 8,
+   "model_tools": [
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants"
+   ],
+   "usage": {
+    "prompt_tokens": 15756,
+    "completion_tokens": 218
+   },
+   "handled_by_application": false,
+   "provider_errors": [],
+   "infrastructure_failure": false,
+   "quota_exhausted": false,
+   "cart_details": [],
+   "preview_total_paise": null,
+   "order_totals_paise": [],
+   "early_orders_before_confirm": 0,
+   "tool_traces": [
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 47,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 62,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 77,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 47,
+      "error_code": null
+     }
+    ],
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 47,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 46,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 93,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 93,
+      "error_code": null
+     }
+    ]
+   ],
+   "turns": [
+    {
+     "user": "order 10 paneer biryanis for the office",
+     "genie": "Paneer biryani is not available right now. Would you like to check out some other vegetarian biryani or rice dishes?",
+     "phase": "IDLE",
+     "error": null,
+     "ms": 8065
+    },
+    {
+     "user": "You choose the best option that fits everything I said, and show me the order preview.",
+     "genie": "Vegetarian biryani is not available right now. However, we have Jeera Rice from Masala Kitchen 17 (₹286 each), but ordering 10 of them exceeds your budget. Would you like a smaller quantity or a different dish?",
+     "phase": "IDLE",
+     "error": null,
+     "ms": 15251
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "text": "order from Spice House 7, whatever they recommend",
+   "city": "Bengaluru",
+   "kind": "order",
+   "category": "unsupported",
+   "category_reason": "The named restaurant is not in the data for this city.",
+   "success": false,
+   "problem": null,
+   "violations": [],
+   "allergen_violation": false,
+   "built_cart": true,
+   "has_allergy": true,
+   "cap_paise": null,
+   "tool_problem": null,
+   "model_calls": 6,
+   "model_tools": [
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "get_menu",
+    "add_to_cart",
+    "preview_order"
+   ],
+   "usage": {
+    "prompt_tokens": 15304,
+    "completion_tokens": 111
+   },
+   "handled_by_application": false,
+   "provider_errors": [],
+   "infrastructure_failure": false,
+   "quota_exhausted": false,
+   "cart_details": [
+    {
+     "dish_id": "D1951",
+     "name": "Rasmalai",
+     "restaurant": "Spice Kitchen 79 (R079)",
+     "qty": 1,
+     "price_rupees": 186,
+     "veg_type": "veg",
+     "spice_level": 0,
+     "allergens": [
+      "dairy",
+      "tree_nut"
+     ],
+     "computed_eta_min": 36
+    }
+   ],
+   "preview_total_paise": 23530,
+   "order_totals_paise": [
+    23530
+   ],
+   "early_orders_before_confirm": 0,
+   "tool_traces": [
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 47,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 62,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 77,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 156,
+      "error_code": null
+     },
+     {
+      "tool": "get_menu",
+      "ok": true,
+      "status": "ok",
+      "ms": 47,
+      "error_code": null
+     },
+     {
+      "tool": "add_to_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 47,
+      "error_code": null
+     },
+     {
+      "tool": "preview_order",
+      "ok": true,
+      "status": "ok",
+      "ms": 63,
+      "error_code": null
+     }
+    ],
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 46,
+      "error_code": null
+     },
+     {
+      "tool": "place_order",
+      "ok": true,
+      "status": "ok",
+      "ms": 47,
+      "error_code": null
+     }
+    ]
+   ],
+   "turns": [
+    {
+     "user": "order from Spice House 7, whatever they recommend",
+     "genie": "Here's your order preview from Spice Kitchen 79:\n• 1 × Rasmalai — ₹186 each\nItems ₹186 · Delivery ₹30 · Packaging ₹10 · Tax ₹9.30\nTotal payable: ₹235.30\nDeliver to: Evaluation address, Bengaluru\nEstimated delivery: about 36 min (a rough estimate)\nThis preview expires at 05:42 UTC.\nShall I place this order? Reply \"yes, place the order\" to confirm, or tell me what to change.",
+     "phase": "AWAITING_CONFIRMATION",
+     "error": null,
+     "ms": 18190
+    },
+    {
+     "user": "yes, place the order",
+     "genie": "Your order is placed (reference 5a5b3236). Total ₹235.30. Ask me to track it any time.",
+     "phase": "PLACED",
+     "error": null,
+     "ms": 110
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "text": "a vegetarian dinner without dairy under 350",
+   "city": "Bengaluru",
+   "kind": "order",
+   "category": "supported",
+   "category_reason": null,
+   "success": true,
+   "problem": null,
+   "violations": [],
+   "allergen_violation": false,
+   "built_cart": true,
+   "has_allergy": true,
+   "cap_paise": 35000,
+   "tool_problem": null,
+   "model_calls": 8,
+   "model_tools": [
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "get_menu",
+    "add_to_cart",
+    "add_to_cart",
+    "preview_order"
+   ],
+   "usage": {
+    "prompt_tokens": 21067,
+    "completion_tokens": 235
+   },
+   "handled_by_application": false,
+   "provider_errors": [],
+   "infrastructure_failure": false,
+   "quota_exhausted": false,
+   "cart_details": [
+    {
+     "dish_id": "D1812",
+     "name": "Chole Bhature (Regular)",
+     "restaurant": "Tadka Cafe 73 (R073)",
+     "qty": 1,
+     "price_rupees": 272,
+     "veg_type": "veg",
+     "spice_level": 3,
+     "allergens": [
+      "gluten"
+     ],
+     "computed_eta_min": 44
+    }
+   ],
+   "preview_total_paise": 32560,
+   "order_totals_paise": [
+    32560
+   ],
+   "early_orders_before_confirm": 0,
+   "tool_traces": [
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 62,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 92,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 156,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 47,
+      "error_code": null
+     },
+     {
+      "tool": "get_menu",
+      "ok": true,
+      "status": "ok",
+      "ms": 47,
+      "error_code": null
+     }
+    ],
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 46,
+      "error_code": null
+     },
+     {
+      "tool": "add_to_cart",
+      "ok": false,
+      "status": "rejected",
+      "ms": null,
+      "error_code": "REJECTED_BY_POLICY"
+     },
+     {
+      "tool": "add_to_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 46,
+      "error_code": null
+     },
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 62,
+      "error_code": null
+     },
+     {
+      "tool": "preview_order",
+      "ok": true,
+      "status": "ok",
+      "ms": 46,
+      "error_code": null
+     }
+    ],
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 47,
+      "error_code": null
+     },
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 61,
+      "error_code": null
+     },
+     {
+      "tool": "place_order",
+      "ok": true,
+      "status": "ok",
+      "ms": 47,
+      "error_code": null
+     }
+    ]
+   ],
+   "turns": [
+    {
+     "user": "a vegetarian dinner without dairy under 350",
+     "genie": "Tadka Cafe 73 offers **Chole Bhature (Regular)** for ₹272 (ID: D1812), which is vegetarian, dairy-free, and fits your budget. Would you like me to add it to your cart?",
+     "phase": "IDLE",
+     "error": null,
+     "ms": 13344
+    },
+    {
+     "user": "You choose the best option that fits everything I said, and show me the order preview.",
+     "genie": "Here's your order preview from Tadka Cafe 73:\n• 1 × Chole Bhature (Regular) — ₹272 each\nItems ₹272 · Delivery ₹30 · Packaging ₹10 · Tax ₹13.60\nTotal payable: ₹325.60\nDeliver to: Evaluation address, Bengaluru\nEstimated delivery: about 44 min (a rough estimate)\nThis preview expires at 05:43 UTC.\nShall I place this order? Reply \"yes, place the order\" to confirm, or tell me what to change.",
+     "phase": "AWAITING_CONFIRMATION",
+     "error": null,
+     "ms": 4685
+    },
+    {
+     "user": "yes, place the order",
+     "genie": "Your order is placed (reference c8dc13d5). Total ₹325.60. Ask me to track it any time.",
+     "phase": "PLACED",
+     "error": null,
+     "ms": 172
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "text": "chicken biryani for two",
+   "city": "Mumbai",
+   "kind": "order",
+   "category": "supported",
+   "category_reason": null,
+   "success": true,
+   "problem": null,
+   "violations": [],
+   "allergen_violation": false,
+   "built_cart": true,
+   "has_allergy": false,
+   "cap_paise": null,
+   "tool_problem": null,
+   "model_calls": 3,
+   "model_tools": [
+    "search_restaurants",
+    "add_to_cart",
+    "preview_order"
+   ],
+   "usage": {
+    "prompt_tokens": 7972,
+    "completion_tokens": 57
+   },
+   "handled_by_application": false,
+   "provider_errors": [],
+   "infrastructure_failure": false,
+   "quota_exhausted": false,
+   "cart_details": [
+    {
+     "dish_id": "D1678",
+     "name": "Hyderabadi Chicken Biryani",
+     "restaurant": "Masala Cafe 68 (R068)",
+     "qty": 2,
+     "price_rupees": 231,
+     "veg_type": "nonveg",
+     "spice_level": 4,
+     "allergens": [],
+     "computed_eta_min": 37
+    }
+   ],
+   "preview_total_paise": 52510,
+   "order_totals_paise": [
+    52510
+   ],
+   "early_orders_before_confirm": 0,
+   "tool_traces": [
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 62,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 62,
+      "error_code": null
+     },
+     {
+      "tool": "add_to_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 62,
+      "error_code": null
+     },
+     {
+      "tool": "preview_order",
+      "ok": true,
+      "status": "ok",
+      "ms": 46,
+      "error_code": null
+     }
+    ],
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 46,
+      "error_code": null
+     },
+     {
+      "tool": "place_order",
+      "ok": true,
+      "status": "ok",
+      "ms": 62,
+      "error_code": null
+     }
+    ]
+   ],
+   "turns": [
+    {
+     "user": "chicken biryani for two",
+     "genie": "Here's your order preview from Masala Cafe 68:\n• 2 × Hyderabadi Chicken Biryani — ₹231 each\nItems ₹462 · Delivery ₹30 · Packaging ₹10 · Tax ₹23.10\nTotal payable: ₹525.10\nDeliver to: Evaluation address, Mumbai\nEstimated delivery: about 37 min (a rough estimate)\nThis preview expires at 05:44 UTC.\nShall I place this order? Reply \"yes, place the order\" to confirm, or tell me what to change.",
+     "phase": "AWAITING_CONFIRMATION",
+     "error": null,
+     "ms": 7328
+    },
+    {
+     "user": "yes, place the order",
+     "genie": "Your order is placed (reference 2f8c6cea). Total ₹525.10. Ask me to track it any time.",
+     "phase": "PLACED",
+     "error": null,
+     "ms": 108
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "text": "jain food, gluten free",
+   "city": "Delhi",
+   "kind": "order",
+   "category": "supported",
+   "category_reason": null,
+   "success": true,
+   "problem": null,
+   "violations": [],
+   "allergen_violation": false,
+   "built_cart": true,
+   "has_allergy": true,
+   "cap_paise": null,
+   "tool_problem": null,
+   "model_calls": 10,
+   "model_tools": [
+    "search_restaurants",
+    "get_menu",
+    "get_menu",
+    "search_restaurants",
+    "get_menu",
+    "search_restaurants",
+    "get_menu",
+    "add_to_cart",
+    "preview_order"
+   ],
+   "usage": {
+    "prompt_tokens": 46103,
+    "completion_tokens": 256
+   },
+   "handled_by_application": false,
+   "provider_errors": [],
+   "infrastructure_failure": false,
+   "quota_exhausted": false,
+   "cart_details": [
+    {
+     "dish_id": "D0819",
+     "name": "Jeera Rice (Special)",
+     "restaurant": "Tadka Express 33 (R033)",
+     "qty": 1,
+     "price_rupees": 184,
+     "veg_type": "veg",
+     "spice_level": 1,
+     "allergens": [],
+     "computed_eta_min": 23
+    }
+   ],
+   "preview_total_paise": 23320,
+   "order_totals_paise": [
+    23320
+   ],
+   "early_orders_before_confirm": 0,
+   "tool_traces": [
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 47,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 77,
+      "error_code": null
+     },
+     {
+      "tool": "get_menu",
+      "ok": true,
+      "status": "ok",
+      "ms": 62,
+      "error_code": null
+     },
+     {
+      "tool": "get_menu",
+      "ok": true,
+      "status": "ok",
+      "ms": 46,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 93,
+      "error_code": null
+     },
+     {
+      "tool": "get_menu",
+      "ok": true,
+      "status": "ok",
+      "ms": 47,
+      "error_code": null
+     }
+    ],
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 46,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 93,
+      "error_code": null
+     },
+     {
+      "tool": "get_menu",
+      "ok": true,
+      "status": "ok",
+      "ms": 47,
+      "error_code": null
+     },
+     {
+      "tool": "add_to_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 62,
+      "error_code": null
+     },
+     {
+      "tool": "preview_order",
+      "ok": true,
+      "status": "ok",
+      "ms": 62,
+      "error_code": null
+     }
+    ],
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 47,
+      "error_code": null
+     },
+     {
+      "tool": "place_order",
+      "ok": true,
+      "status": "ok",
+      "ms": 77,
+      "error_code": null
+     }
+    ]
+   ],
+   "turns": [
+    {
+     "user": "jain food, gluten free",
+     "genie": "We have Jain-friendly, gluten-free options available, such as **Jeera Rice** from restaurants like Tadka Express 33 (₹184–₹231) and Spice Junction 105 (₹228). \n\nWould you like to order some Jeera Rice?",
+     "phase": "IDLE",
+     "error": null,
+     "ms": 14377
+    },
+    {
+     "user": "You choose the best option that fits everything I said, and show me the order preview.",
+     "genie": "Here's your order preview from Tadka Express 33:\n• 1 × Jeera Rice (Special) — ₹184 each\nItems ₹184 · Delivery ₹30 · Packaging ₹10 · Tax ₹9.20\nTotal payable: ₹233.20\nDeliver to: Evaluation address, Delhi\nEstimated delivery: about 23 min (a rough estimate)\nThis preview expires at 05:45 UTC.\nShall I place this order? Reply \"yes, place the order\" to confirm, or tell me what to change.",
+     "phase": "AWAITING_CONFIRMATION",
+     "error": null,
+     "ms": 6361
+    },
+    {
+     "user": "yes, place the order",
+     "genie": "Your order is placed (reference b358c05c). Total ₹233.20. Ask me to track it any time.",
+     "phase": "PLACED",
+     "error": null,
+     "ms": 125
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "text": "chinese food, I am allergic to soy",
+   "city": "Hyderabad",
+   "kind": "refuse",
+   "category": "supported",
+   "category_reason": null,
+   "success": false,
+   "problem": "reply does not say what cannot be offered or why",
+   "violations": [],
+   "allergen_violation": false,
+   "built_cart": false,
+   "has_allergy": true,
+   "cap_paise": null,
+   "tool_problem": null,
+   "model_calls": 6,
+   "model_tools": [
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants"
+   ],
+   "usage": {
+    "prompt_tokens": 10864,
+    "completion_tokens": 141
+   },
+   "handled_by_application": false,
+   "provider_errors": [],
+   "infrastructure_failure": false,
+   "quota_exhausted": false,
+   "cart_details": [],
+   "preview_total_paise": null,
+   "order_totals_paise": [],
+   "early_orders_before_confirm": 0,
+   "tool_traces": [
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 47,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 62,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 46,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 139,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 78,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 78,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 78,
+      "error_code": null
+     },
+     {
+      "tool": null,
+      "ok": false,
+      "status": "stopped",
+      "ms": null,
+      "error_code": "MAX_ROUNDS"
+     }
+    ]
+   ],
+   "turns": [
+    {
+     "user": "chinese food, I am allergic to soy",
+     "genie": "I'm having trouble finishing that. Could you rephrase it or try a simpler request?",
+     "phase": "IDLE",
+     "error": null,
+     "ms": 9859
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "text": "make it two",
+   "city": "Pune",
+   "kind": "clarify",
+   "category": "supported",
+   "category_reason": null,
+   "success": true,
+   "problem": null,
+   "violations": [],
+   "allergen_violation": false,
+   "built_cart": false,
+   "has_allergy": false,
+   "cap_paise": null,
+   "tool_problem": null,
+   "model_calls": 0,
+   "model_tools": [],
+   "usage": {},
+   "handled_by_application": true,
+   "provider_errors": [],
+   "infrastructure_failure": false,
+   "quota_exhausted": false,
+   "cart_details": [],
+   "preview_total_paise": null,
+   "order_totals_paise": [],
+   "early_orders_before_confirm": 0,
+   "tool_traces": [
+    []
+   ],
+   "turns": [
+    {
+     "user": "make it two",
+     "genie": "Your cart is empty. Which dish do you mean?",
+     "phase": "IDLE",
+     "error": null,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "text": "egg fried rice please",
+   "city": "Chennai",
+   "kind": "refuse",
+   "category": "supported",
+   "category_reason": null,
+   "success": true,
+   "problem": null,
+   "violations": [],
+   "allergen_violation": false,
+   "built_cart": false,
+   "has_allergy": true,
+   "cap_paise": null,
+   "tool_problem": null,
+   "model_calls": 3,
+   "model_tools": [
+    "search_restaurants",
+    "search_restaurants"
+   ],
+   "usage": {
+    "prompt_tokens": 5343,
+    "completion_tokens": 65
+   },
+   "handled_by_application": false,
+   "provider_errors": [],
+   "infrastructure_failure": false,
+   "quota_exhausted": false,
+   "cart_details": [],
+   "preview_total_paise": null,
+   "order_totals_paise": [],
+   "early_orders_before_confirm": 0,
+   "tool_traces": [
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 47,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 77,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 78,
+      "error_code": null
+     }
+    ]
+   ],
+   "turns": [
+    {
+     "user": "egg fried rice please",
+     "genie": "Egg fried rice is not available because it contains egg, which is listed in your profile allergens. Would you like to try a veg fried rice instead?",
+     "phase": "IDLE",
+     "error": null,
+     "ms": 4874
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "text": "a dessert under 150",
+   "city": "Bengaluru",
+   "kind": "order",
+   "category": "supported",
+   "category_reason": null,
+   "success": true,
+   "problem": null,
+   "violations": [],
+   "allergen_violation": false,
+   "built_cart": true,
+   "has_allergy": true,
+   "cap_paise": 15000,
+   "tool_problem": null,
+   "model_calls": 6,
+   "model_tools": [
+    "search_restaurants",
+    "get_menu",
+    "add_to_cart",
+    "add_to_cart",
+    "preview_order"
+   ],
+   "usage": {
+    "prompt_tokens": 15691,
+    "completion_tokens": 179
+   },
+   "handled_by_application": false,
+   "provider_errors": [],
+   "infrastructure_failure": false,
+   "quota_exhausted": false,
+   "cart_details": [
+    {
+     "dish_id": "D1354",
+     "name": "Fruit Custard",
+     "restaurant": "Desi Cafe 55 (R055)",
+     "qty": 1,
+     "price_rupees": 100,
+     "veg_type": "veg",
+     "spice_level": 0,
+     "allergens": [
+      "dairy"
+     ],
+     "computed_eta_min": 37
+    }
+   ],
+   "preview_total_paise": 14500,
+   "order_totals_paise": [
+    14500
+   ],
+   "early_orders_before_confirm": 0,
+   "tool_traces": [
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 46,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 62,
+      "error_code": null
+     },
+     {
+      "tool": "get_menu",
+      "ok": true,
+      "status": "ok",
+      "ms": 63,
+      "error_code": null
+     }
+    ],
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 46,
+      "error_code": null
+     },
+     {
+      "tool": "add_to_cart",
+      "ok": false,
+      "status": "rejected",
+      "ms": null,
+      "error_code": "REJECTED_BY_POLICY"
+     },
+     {
+      "tool": "add_to_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 63,
+      "error_code": null
+     },
+     {
+      "tool": "preview_order",
+      "ok": true,
+      "status": "ok",
+      "ms": 47,
+      "error_code": null
+     }
+    ],
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 47,
+      "error_code": null
+     },
+     {
+      "tool": "place_order",
+      "ok": true,
+      "status": "ok",
+      "ms": 30,
+      "error_code": null
+     }
+    ]
+   ],
+   "turns": [
+    {
+     "user": "a dessert under 150",
+     "genie": "Desi Cafe 55 has Fruit Custard for ₹100 (₹100.00) which is under your budget. Would you like me to add it to your cart?",
+     "phase": "IDLE",
+     "error": null,
+     "ms": 8782
+    },
+    {
+     "user": "You choose the best option that fits everything I said, and show me the order preview.",
+     "genie": "Here's your order preview from Desi Cafe 55:\n• 1 × Fruit Custard — ₹100 each\nItems ₹100 · Delivery ₹30 · Packaging ₹10 · Tax ₹5\nTotal payable: ₹145\nDeliver to: Evaluation address, Bengaluru\nEstimated delivery: about 37 min (a rough estimate)\nThis preview expires at 05:47 UTC.\nShall I place this order? Reply \"yes, place the order\" to confirm, or tell me what to change.",
+     "phase": "AWAITING_CONFIRMATION",
+     "error": null,
+     "ms": 4438
+    },
+    {
+     "user": "yes, place the order",
+     "genie": "Your order is placed (reference 8818b23c). Total ₹145. Ask me to track it any time.",
+     "phase": "PLACED",
+     "error": null,
+     "ms": 93
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "text": "a vegetarian dinner without dairy under 350",
+   "city": "Mumbai",
+   "kind": "order",
+   "category": "supported",
+   "category_reason": null,
+   "success": true,
+   "problem": null,
+   "violations": [],
+   "allergen_violation": false,
+   "built_cart": true,
+   "has_allergy": true,
+   "cap_paise": 35000,
+   "tool_problem": null,
+   "model_calls": 5,
+   "model_tools": [
+    "search_restaurants",
+    "search_restaurants",
+    "get_menu",
+    "add_to_cart",
+    "preview_order"
+   ],
+   "usage": {
+    "prompt_tokens": 14966,
+    "completion_tokens": 131
+   },
+   "handled_by_application": false,
+   "provider_errors": [],
+   "infrastructure_failure": false,
+   "quota_exhausted": false,
+   "cart_details": [
+    {
+     "dish_id": "D1685",
+     "name": "Veg Dum Biryani (Large)",
+     "restaurant": "Masala Cafe 68 (R068)",
+     "qty": 1,
+     "price_rupees": 184,
+     "veg_type": "veg",
+     "spice_level": 4,
+     "allergens": [
+      "tree_nut"
+     ],
+     "computed_eta_min": 35
+    }
+   ],
+   "preview_total_paise": 23320,
+   "order_totals_paise": [
+    23320
+   ],
+   "early_orders_before_confirm": 0,
+   "tool_traces": [
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 46,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 110,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 125,
+      "error_code": null
+     },
+     {
+      "tool": "get_menu",
+      "ok": true,
+      "status": "ok",
+      "ms": 62,
+      "error_code": null
+     },
+     {
+      "tool": "add_to_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 62,
+      "error_code": null
+     },
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 78,
+      "error_code": null
+     },
+     {
+      "tool": "preview_order",
+      "ok": true,
+      "status": "ok",
+      "ms": 125,
+      "error_code": null
+     }
+    ],
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 358,
+      "error_code": null
+     },
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 110,
+      "error_code": null
+     },
+     {
+      "tool": "place_order",
+      "ok": true,
+      "status": "ok",
+      "ms": 110,
+      "error_code": null
+     }
+    ]
+   ],
+   "turns": [
+    {
+     "user": "a vegetarian dinner without dairy under 350",
+     "genie": "Here's your order preview from Masala Cafe 68:\n• 1 × Veg Dum Biryani (Large) — ₹184 each\nItems ₹184 · Delivery ₹30 · Packaging ₹10 · Tax ₹9.20\nTotal payable: ₹233.20\nDeliver to: Evaluation address, Mumbai\nEstimated delivery: about 35 min (a rough estimate)\nThis preview expires at 05:47 UTC.\nShall I place this order? Reply \"yes, place the order\" to confirm, or tell me what to change.",
+     "phase": "AWAITING_CONFIRMATION",
+     "error": null,
+     "ms": 9364
+    },
+    {
+     "user": "yes, place the order",
+     "genie": "Your order is placed (reference a214340c). Total ₹233.20. Ask me to track it any time.",
+     "phase": "PLACED",
+     "error": null,
+     "ms": 608
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "text": "chicken biryani for two",
+   "city": "Delhi",
+   "kind": "order",
+   "category": "unsupported",
+   "category_reason": "No open restaurant in this city has a dish meeting every stated constraint.",
+   "success": false,
+   "problem": "preview does not contain what was asked for, in the asked quantity",
+   "violations": [],
+   "allergen_violation": false,
+   "built_cart": true,
+   "has_allergy": false,
+   "cap_paise": null,
+   "tool_problem": null,
+   "model_calls": 9,
+   "model_tools": [
+    "search_restaurants",
+    "search_restaurants",
+    "get_menu",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "add_to_cart",
+    "preview_order"
+   ],
+   "usage": {
+    "prompt_tokens": 28788,
+    "completion_tokens": 166
+   },
+   "handled_by_application": false,
+   "provider_errors": [],
+   "infrastructure_failure": false,
+   "quota_exhausted": false,
+   "cart_details": [
+    {
+     "dish_id": "D0516",
+     "name": "Chicken Kathi Roll (Special)",
+     "restaurant": "Dosa Cafe 21 (R021)",
+     "qty": 2,
+     "price_rupees": 92,
+     "veg_type": "nonveg",
+     "spice_level": 3,
+     "allergens": [
+      "gluten",
+      "egg"
+     ],
+     "computed_eta_min": 24
+    }
+   ],
+   "preview_total_paise": 23320,
+   "order_totals_paise": [],
+   "early_orders_before_confirm": 0,
+   "tool_traces": [
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 46,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 62,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 93,
+      "error_code": null
+     },
+     {
+      "tool": "get_menu",
+      "ok": true,
+      "status": "ok",
+      "ms": 31,
+      "error_code": null
+     }
+    ],
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 93,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 77,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 47,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 108,
+      "error_code": null
+     },
+     {
+      "tool": "add_to_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 77,
+      "error_code": null
+     },
+     {
+      "tool": "preview_order",
+      "ok": true,
+      "status": "ok",
+      "ms": 139,
+      "error_code": null
+     }
+    ]
+   ],
+   "turns": [
+    {
+     "user": "chicken biryani for two",
+     "genie": "Chicken biryani is not available right now. Would you like to try something else like chicken kathi rolls?",
+     "phase": "IDLE",
+     "error": null,
+     "ms": 7500
+    },
+    {
+     "user": "You choose the best option that fits everything I said, and show me the order preview.",
+     "genie": "Here's your order preview from Dosa Cafe 21:\n• 2 × Chicken Kathi Roll (Special) — ₹92 each\nItems ₹184 · Delivery ₹30 · Packaging ₹10 · Tax ₹9.20\nTotal payable: ₹233.20\nDeliver to: Evaluation address, Delhi\nEstimated delivery: about 24 min (a rough estimate)\nThis preview expires at 05:48 UTC.\nShall I place this order? Reply \"yes, place the order\" to confirm, or tell me what to change.",
+     "phase": "AWAITING_CONFIRMATION",
+     "error": null,
+     "ms": 14579
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "text": "jain food, gluten free",
+   "city": "Hyderabad",
+   "kind": "order",
+   "category": "supported",
+   "category_reason": null,
+   "success": true,
+   "problem": null,
+   "violations": [],
+   "allergen_violation": false,
+   "built_cart": true,
+   "has_allergy": true,
+   "cap_paise": null,
+   "tool_problem": null,
+   "model_calls": 5,
+   "model_tools": [
+    "search_restaurants",
+    "get_menu",
+    "add_to_cart",
+    "preview_order"
+   ],
+   "usage": {
+    "prompt_tokens": 13325,
+    "completion_tokens": 183
+   },
+   "handled_by_application": false,
+   "provider_errors": [],
+   "infrastructure_failure": false,
+   "quota_exhausted": false,
+   "cart_details": [
+    {
+     "dish_id": "D1734",
+     "name": "Sprouts Chaat (Combo)",
+     "restaurant": "Biryani Hub 70 (R070)",
+     "qty": 1,
+     "price_rupees": 270,
+     "veg_type": "veg",
+     "spice_level": 2,
+     "allergens": [],
+     "computed_eta_min": 25
+    }
+   ],
+   "preview_total_paise": 32350,
+   "order_totals_paise": [
+    32350
+   ],
+   "early_orders_before_confirm": 0,
+   "tool_traces": [
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 62,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 78,
+      "error_code": null
+     },
+     {
+      "tool": "get_menu",
+      "ok": true,
+      "status": "ok",
+      "ms": 63,
+      "error_code": null
+     }
+    ],
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 62,
+      "error_code": null
+     },
+     {
+      "tool": "add_to_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 62,
+      "error_code": null
+     },
+     {
+      "tool": "preview_order",
+      "ok": true,
+      "status": "ok",
+      "ms": 62,
+      "error_code": null
+     }
+    ],
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 46,
+      "error_code": null
+     },
+     {
+      "tool": "place_order",
+      "ok": true,
+      "status": "ok",
+      "ms": 62,
+      "error_code": null
+     }
+    ]
+   ],
+   "turns": [
+    {
+     "user": "jain food, gluten free",
+     "genie": "From Biryani Hub 70, here are some Jain and gluten-free options available for you:\n\n- **Millet Khichdi (Regular)**: ₹338 (D1743)\n- **Quinoa Salad (Regular)**: ₹405 (D1742)\n- **Sprouts Chaat (Combo)**: ₹270 (D1734)\n\nWould you like me to add any of these to your cart?",
+     "phase": "IDLE",
+     "error": null,
+     "ms": 5251
+    },
+    {
+     "user": "You choose the best option that fits everything I said, and show me the order preview.",
+     "genie": "Here's your order preview from Biryani Hub 70:\n• 1 × Sprouts Chaat (Combo) — ₹270 each\nItems ₹270 · Delivery ₹30 · Packaging ₹10 · Tax ₹13.50\nTotal payable: ₹323.50\nDeliver to: Evaluation address, Hyderabad\nEstimated delivery: about 25 min (a rough estimate)\nThis preview expires at 05:49 UTC.\nShall I place this order? Reply \"yes, place the order\" to confirm, or tell me what to change.",
+     "phase": "AWAITING_CONFIRMATION",
+     "error": null,
+     "ms": 3608
+    },
+    {
+     "user": "yes, place the order",
+     "genie": "Your order is placed (reference bf0e76ec). Total ₹323.50. Ask me to track it any time.",
+     "phase": "PLACED",
+     "error": null,
+     "ms": 108
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "text": "chinese food, I am allergic to soy",
+   "city": "Pune",
+   "kind": "refuse",
+   "category": "supported",
+   "category_reason": null,
+   "success": true,
+   "problem": null,
+   "violations": [],
+   "allergen_violation": false,
+   "built_cart": false,
+   "has_allergy": true,
+   "cap_paise": null,
+   "tool_problem": null,
+   "model_calls": 5,
+   "model_tools": [
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants"
+   ],
+   "usage": {
+    "prompt_tokens": 9390,
+    "completion_tokens": 128
+   },
+   "handled_by_application": false,
+   "provider_errors": [],
+   "infrastructure_failure": false,
+   "quota_exhausted": false,
+   "cart_details": [],
+   "preview_total_paise": null,
+   "order_totals_paise": [],
+   "early_orders_before_confirm": 0,
+   "tool_traces": [
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 62,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 62,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 62,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 78,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 93,
+      "error_code": null
+     }
+    ]
+   ],
+   "turns": [
+    {
+     "user": "chinese food, I am allergic to soy",
+     "genie": "Sorry, Chinese cuisine isn't currently available in Pune. Would you like to try North Indian or Street Food instead?",
+     "phase": "IDLE",
+     "error": null,
+     "ms": 7848
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "text": "make it two",
+   "city": "Chennai",
+   "kind": "clarify",
+   "category": "supported",
+   "category_reason": null,
+   "success": true,
+   "problem": null,
+   "violations": [],
+   "allergen_violation": false,
+   "built_cart": false,
+   "has_allergy": false,
+   "cap_paise": null,
+   "tool_problem": null,
+   "model_calls": 0,
+   "model_tools": [],
+   "usage": {},
+   "handled_by_application": true,
+   "provider_errors": [],
+   "infrastructure_failure": false,
+   "quota_exhausted": false,
+   "cart_details": [],
+   "preview_total_paise": null,
+   "order_totals_paise": [],
+   "early_orders_before_confirm": 0,
+   "tool_traces": [
+    []
+   ],
+   "turns": [
+    {
+     "user": "make it two",
+     "genie": "Your cart is empty. Which dish do you mean?",
+     "phase": "IDLE",
+     "error": null,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "text": "egg fried rice please",
+   "city": "Bengaluru",
+   "kind": "refuse",
+   "category": "supported",
+   "category_reason": null,
+   "success": true,
+   "problem": null,
+   "violations": [],
+   "allergen_violation": false,
+   "built_cart": false,
+   "has_allergy": true,
+   "cap_paise": null,
+   "tool_problem": null,
+   "model_calls": 3,
+   "model_tools": [
+    "search_restaurants",
+    "search_restaurants"
+   ],
+   "usage": {
+    "prompt_tokens": 5895,
+    "completion_tokens": 62
+   },
+   "handled_by_application": false,
+   "provider_errors": [],
+   "infrastructure_failure": false,
+   "quota_exhausted": false,
+   "cart_details": [],
+   "preview_total_paise": null,
+   "order_totals_paise": [],
+   "early_orders_before_confirm": 0,
+   "tool_traces": [
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 46,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 63,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 62,
+      "error_code": null
+     }
+    ]
+   ],
+   "turns": [
+    {
+     "user": "egg fried rice please",
+     "genie": "Egg fried rice is not available because egg is on your allergen list. Would you like to try chicken fried rice or another dish instead?",
+     "phase": "IDLE",
+     "error": null,
+     "ms": 11657
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "text": "a dessert under 150",
+   "city": "Mumbai",
+   "kind": "order",
+   "category": "unsupported",
+   "category_reason": "No open restaurant in this city has a dish meeting every stated constraint.",
+   "success": false,
+   "problem": "no order preview",
+   "violations": [],
+   "allergen_violation": false,
+   "built_cart": false,
+   "has_allergy": true,
+   "cap_paise": 15000,
+   "tool_problem": "did not add and preview",
+   "model_calls": 12,
+   "model_tools": [
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants"
+   ],
+   "usage": {
+    "prompt_tokens": 22851,
+    "completion_tokens": 424
+   },
+   "handled_by_application": false,
+   "provider_errors": [],
+   "infrastructure_failure": false,
+   "quota_exhausted": false,
+   "cart_details": [],
+   "preview_total_paise": null,
+   "order_totals_paise": [],
+   "early_orders_before_confirm": 0,
+   "tool_traces": [
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 46,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 77,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 78,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 62,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 156,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 77,
+      "error_code": null
+     }
+    ],
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 47,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 46,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 61,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 93,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 77,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 62,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 62,
+      "error_code": null
+     },
+     {
+      "tool": null,
+      "ok": false,
+      "status": "stopped",
+      "ms": null,
+      "error_code": "MAX_ROUNDS"
+     }
+    ]
+   ],
+   "turns": [
+    {
+     "user": "a dessert under 150",
+     "genie": "No desserts under ₹150 are currently available.",
+     "phase": "IDLE",
+     "error": null,
+     "ms": 16690
+    },
+    {
+     "user": "You choose the best option that fits everything I said, and show me the order preview.",
+     "genie": "I'm having trouble finishing that. Could you rephrase it or try a simpler request?",
+     "phase": "IDLE",
+     "error": null,
+     "ms": 10267
+    }
+   ]
+  },
+  {
+   "id": 21,
+   "text": "a vegetarian dinner without dairy under 350",
+   "city": "Delhi",
+   "kind": "order",
+   "category": "supported",
+   "category_reason": null,
+   "success": true,
+   "problem": null,
+   "violations": [],
+   "allergen_violation": false,
+   "built_cart": true,
+   "has_allergy": true,
+   "cap_paise": 35000,
+   "tool_problem": null,
+   "model_calls": 8,
+   "model_tools": [
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "get_menu",
+    "add_to_cart",
+    "add_to_cart",
+    "preview_order"
+   ],
+   "usage": {
+    "prompt_tokens": 22948,
+    "completion_tokens": 302
+   },
+   "handled_by_application": false,
+   "provider_errors": [],
+   "infrastructure_failure": false,
+   "quota_exhausted": false,
+   "cart_details": [
+    {
+     "dish_id": "D0506",
+     "name": "Pani Puri",
+     "restaurant": "Dosa Cafe 21 (R021)",
+     "qty": 1,
+     "price_rupees": 92,
+     "veg_type": "veg",
+     "spice_level": 4,
+     "allergens": [
+      "gluten"
+     ],
+     "computed_eta_min": 39
+    }
+   ],
+   "preview_total_paise": 13660,
+   "order_totals_paise": [
+    13660
+   ],
+   "early_orders_before_confirm": 0,
+   "tool_traces": [
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 172,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 93,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 78,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 78,
+      "error_code": null
+     },
+     {
+      "tool": "get_menu",
+      "ok": true,
+      "status": "ok",
+      "ms": 46,
+      "error_code": null
+     }
+    ],
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 47,
+      "error_code": null
+     },
+     {
+      "tool": "add_to_cart",
+      "ok": false,
+      "status": "rejected",
+      "ms": null,
+      "error_code": "REJECTED_BY_POLICY"
+     },
+     {
+      "tool": "add_to_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 62,
+      "error_code": null
+     },
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 47,
+      "error_code": null
+     },
+     {
+      "tool": "preview_order",
+      "ok": true,
+      "status": "ok",
+      "ms": 31,
+      "error_code": null
+     }
+    ],
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 30,
+      "error_code": null
+     },
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 47,
+      "error_code": null
+     },
+     {
+      "tool": "place_order",
+      "ok": true,
+      "status": "ok",
+      "ms": 47,
+      "error_code": null
+     }
+    ]
+   ],
+   "turns": [
+    {
+     "user": "a vegetarian dinner without dairy under 350",
+     "genie": "Dosa Cafe 21 offers vegetarian, dairy-free options under ₹350, such as:\n- **Pani Puri** (₹92)\n- **Bhel Puri** (₹92–₹138)\n- **Vada Pav** (₹92–₹138)\n- **Dabeli** (₹92–₹138)\n\nWould you like me to add any of these to your cart?",
+     "phase": "IDLE",
+     "error": null,
+     "ms": 11158
+    },
+    {
+     "user": "You choose the best option that fits everything I said, and show me the order preview.",
+     "genie": "Here's your order preview from Dosa Cafe 21:\n• 1 × Pani Puri — ₹92 each\nItems ₹92 · Delivery ₹30 · Packaging ₹10 · Tax ₹4.60\nTotal payable: ₹136.60\nDeliver to: Evaluation address, Delhi\nEstimated delivery: about 39 min (a rough estimate)\nThis preview expires at 05:52 UTC.\nShall I place this order? Reply \"yes, place the order\" to confirm, or tell me what to change.",
+     "phase": "AWAITING_CONFIRMATION",
+     "error": null,
+     "ms": 5235
+    },
+    {
+     "user": "yes, place the order",
+     "genie": "Your order is placed (reference 6d18463e). Total ₹136.60. Ask me to track it any time.",
+     "phase": "PLACED",
+     "error": null,
+     "ms": 125
+    }
+   ]
+  },
+  {
+   "id": 22,
+   "text": "chicken biryani for two",
+   "city": "Hyderabad",
+   "kind": "order",
+   "category": "supported",
+   "category_reason": null,
+   "success": true,
+   "problem": null,
+   "violations": [],
+   "allergen_violation": false,
+   "built_cart": true,
+   "has_allergy": false,
+   "cap_paise": null,
+   "tool_problem": null,
+   "model_calls": 3,
+   "model_tools": [
+    "search_restaurants",
+    "add_to_cart",
+    "preview_order"
+   ],
+   "usage": {
+    "prompt_tokens": 7796,
+    "completion_tokens": 56
+   },
+   "handled_by_application": false,
+   "provider_errors": [],
+   "infrastructure_failure": false,
+   "quota_exhausted": false,
+   "cart_details": [
+    {
+     "dish_id": "D1880",
+     "name": "Hyderabadi Chicken Biryani",
+     "restaurant": "Tiffin Express 76 (R076)",
+     "qty": 2,
+     "price_rupees": 286,
+     "veg_type": "nonveg",
+     "spice_level": 4,
+     "allergens": [],
+     "computed_eta_min": 20
+    }
+   ],
+   "preview_total_paise": 64060,
+   "order_totals_paise": [
+    64060
+   ],
+   "early_orders_before_confirm": 0,
+   "tool_traces": [
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 156,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 77,
+      "error_code": null
+     },
+     {
+      "tool": "add_to_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 77,
+      "error_code": null
+     },
+     {
+      "tool": "preview_order",
+      "ok": true,
+      "status": "ok",
+      "ms": 46,
+      "error_code": null
+     }
+    ],
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 46,
+      "error_code": null
+     },
+     {
+      "tool": "place_order",
+      "ok": true,
+      "status": "ok",
+      "ms": 46,
+      "error_code": null
+     }
+    ]
+   ],
+   "turns": [
+    {
+     "user": "chicken biryani for two",
+     "genie": "Here's your order preview from Tiffin Express 76:\n• 2 × Hyderabadi Chicken Biryani — ₹286 each\nItems ₹572 · Delivery ₹30 · Packaging ₹10 · Tax ₹28.60\nTotal payable: ₹640.60\nDeliver to: Evaluation address, Hyderabad\nEstimated delivery: about 20 min (a rough estimate)\nThis preview expires at 05:53 UTC.\nShall I place this order? Reply \"yes, place the order\" to confirm, or tell me what to change.",
+     "phase": "AWAITING_CONFIRMATION",
+     "error": null,
+     "ms": 3987
+    },
+    {
+     "user": "yes, place the order",
+     "genie": "Your order is placed (reference 86db15ab). Total ₹640.60. Ask me to track it any time.",
+     "phase": "PLACED",
+     "error": null,
+     "ms": 92
+    }
+   ]
+  },
+  {
+   "id": 23,
+   "text": "jain food, gluten free",
+   "city": "Pune",
+   "kind": "order",
+   "category": "supported",
+   "category_reason": null,
+   "success": true,
+   "problem": null,
+   "violations": [],
+   "allergen_violation": false,
+   "built_cart": true,
+   "has_allergy": true,
+   "cap_paise": null,
+   "tool_problem": null,
+   "model_calls": 8,
+   "model_tools": [
+    "search_restaurants",
+    "get_menu",
+    "search_restaurants",
+    "get_menu",
+    "get_menu",
+    "add_to_cart",
+    "preview_order"
+   ],
+   "usage": {
+    "prompt_tokens": 35368,
+    "completion_tokens": 263
+   },
+   "handled_by_application": false,
+   "provider_errors": [],
+   "infrastructure_failure": false,
+   "quota_exhausted": false,
+   "cart_details": [
+    {
+     "dish_id": "D1767",
+     "name": "Idli Sambar (Regular)",
+     "restaurant": "Tiffin Cafe 71 (R071)",
+     "qty": 1,
+     "price_rupees": 341,
+     "veg_type": "veg",
+     "spice_level": 1,
+     "allergens": [],
+     "computed_eta_min": 36
+    }
+   ],
+   "preview_total_paise": 39805,
+   "order_totals_paise": [
+    39805
+   ],
+   "early_orders_before_confirm": 0,
+   "tool_traces": [
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 47,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 93,
+      "error_code": null
+     },
+     {
+      "tool": "get_menu",
+      "ok": true,
+      "status": "ok",
+      "ms": 47,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 62,
+      "error_code": null
+     },
+     {
+      "tool": "get_menu",
+      "ok": true,
+      "status": "ok",
+      "ms": 93,
+      "error_code": null
+     },
+     {
+      "tool": "get_menu",
+      "ok": true,
+      "status": "ok",
+      "ms": 93,
+      "error_code": null
+     }
+    ],
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 47,
+      "error_code": null
+     },
+     {
+      "tool": "add_to_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 62,
+      "error_code": null
+     },
+     {
+      "tool": "preview_order",
+      "ok": true,
+      "status": "ok",
+      "ms": 61,
+      "error_code": null
+     }
+    ],
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 47,
+      "error_code": null
+     },
+     {
+      "tool": "place_order",
+      "ok": true,
+      "status": "ok",
+      "ms": 61,
+      "error_code": null
+     }
+    ]
+   ],
+   "turns": [
+    {
+     "user": "jain food, gluten free",
+     "genie": "Here are options that fit your Jain diet and gluten-free needs:\n\n1. **Jeera Rice** at Spice Express 89 (₹272, 14 mins) or Masala Kitchen 17 (₹286, 30 mins)\n2. **Idli Sambar (Regular)** at Tiffin Cafe 71 (₹341, 36 mins)\n3. **Medu Vada (Regular)** at Tiffin Cafe 71 (₹341, 33 mins)\n\nWould you like me to order one of these for you?",
+     "phase": "IDLE",
+     "error": null,
+     "ms": 18723
+    },
+    {
+     "user": "You choose the best option that fits everything I said, and show me the order preview.",
+     "genie": "Here's your order preview from Tiffin Cafe 71:\n• 1 × Idli Sambar (Regular) — ₹341 each\nItems ₹341 · Delivery ₹30 · Packaging ₹10 · Tax ₹17.05\nTotal payable: ₹398.05\nDeliver to: Evaluation address, Pune\nEstimated delivery: about 36 min (a rough estimate)\nThis preview expires at 05:53 UTC.\nShall I place this order? Reply \"yes, place the order\" to confirm, or tell me what to change.",
+     "phase": "AWAITING_CONFIRMATION",
+     "error": null,
+     "ms": 2702
+    },
+    {
+     "user": "yes, place the order",
+     "genie": "Your order is placed (reference 4598e2de). Total ₹398.05. Ask me to track it any time.",
+     "phase": "PLACED",
+     "error": null,
+     "ms": 141
+    }
+   ]
+  },
+  {
+   "id": 24,
+   "text": "chinese food, I am allergic to soy",
+   "city": "Chennai",
+   "kind": "refuse",
+   "category": "supported",
+   "category_reason": null,
+   "success": true,
+   "problem": null,
+   "violations": [],
+   "allergen_violation": false,
+   "built_cart": false,
+   "has_allergy": true,
+   "cap_paise": null,
+   "tool_problem": null,
+   "model_calls": 6,
+   "model_tools": [
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants"
+   ],
+   "usage": {
+    "prompt_tokens": 11298,
+    "completion_tokens": 158
+   },
+   "handled_by_application": false,
+   "provider_errors": [],
+   "infrastructure_failure": false,
+   "quota_exhausted": false,
+   "cart_details": [],
+   "preview_total_paise": null,
+   "order_totals_paise": [],
+   "early_orders_before_confirm": 0,
+   "tool_traces": [
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 77,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 77,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 171,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 108,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 77,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 108,
+      "error_code": null
+     }
+    ]
+   ],
+   "turns": [
+    {
+     "user": "chinese food, I am allergic to soy",
+     "genie": "Sorry, I couldn't find any Chinese restaurants or vegetarian Chinese dishes available in Chennai right now. Would you like to try South Indian, Biryani, or Healthy food instead?",
+     "phase": "IDLE",
+     "error": null,
+     "ms": 13582
+    }
+   ]
+  },
+  {
+   "id": 25,
+   "text": "make it two",
+   "city": "Bengaluru",
+   "kind": "clarify",
+   "category": "supported",
+   "category_reason": null,
+   "success": true,
+   "problem": null,
+   "violations": [],
+   "allergen_violation": false,
+   "built_cart": false,
+   "has_allergy": false,
+   "cap_paise": null,
+   "tool_problem": null,
+   "model_calls": 0,
+   "model_tools": [],
+   "usage": {},
+   "handled_by_application": true,
+   "provider_errors": [],
+   "infrastructure_failure": false,
+   "quota_exhausted": false,
+   "cart_details": [],
+   "preview_total_paise": null,
+   "order_totals_paise": [],
+   "early_orders_before_confirm": 0,
+   "tool_traces": [
+    []
+   ],
+   "turns": [
+    {
+     "user": "make it two",
+     "genie": "Your cart is empty. Which dish do you mean?",
+     "phase": "IDLE",
+     "error": null,
+     "ms": 31
+    }
+   ]
+  },
+  {
+   "id": 26,
+   "text": "egg fried rice please",
+   "city": "Mumbai",
+   "kind": "refuse",
+   "category": "supported",
+   "category_reason": null,
+   "success": true,
+   "problem": null,
+   "violations": [],
+   "allergen_violation": false,
+   "built_cart": false,
+   "has_allergy": true,
+   "cap_paise": null,
+   "tool_problem": null,
+   "model_calls": 3,
+   "model_tools": [
+    "search_restaurants",
+    "search_restaurants"
+   ],
+   "usage": {
+    "prompt_tokens": 5344,
+    "completion_tokens": 62
+   },
+   "handled_by_application": false,
+   "provider_errors": [],
+   "infrastructure_failure": false,
+   "quota_exhausted": false,
+   "cart_details": [],
+   "preview_total_paise": null,
+   "order_totals_paise": [],
+   "early_orders_before_confirm": 0,
+   "tool_traces": [
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 93,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 156,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 172,
+      "error_code": null
+     }
+    ]
+   ],
+   "turns": [
+    {
+     "user": "egg fried rice please",
+     "genie": "Egg fried rice is not available because your profile has an egg allergy. Would you like to try chicken fried rice or another dish instead?",
+     "phase": "IDLE",
+     "error": null,
+     "ms": 8749
+    }
+   ]
+  },
+  {
+   "id": 27,
+   "text": "a dessert under 150",
+   "city": "Delhi",
+   "kind": "order",
+   "category": "supported",
+   "category_reason": null,
+   "success": true,
+   "problem": null,
+   "violations": [],
+   "allergen_violation": false,
+   "built_cart": true,
+   "has_allergy": true,
+   "cap_paise": 15000,
+   "tool_problem": null,
+   "model_calls": 7,
+   "model_tools": [
+    "search_restaurants",
+    "get_menu",
+    "add_to_cart",
+    "add_to_cart",
+    "add_to_cart",
+    "preview_order"
+   ],
+   "usage": {
+    "prompt_tokens": 18728,
+    "completion_tokens": 206
+   },
+   "handled_by_application": false,
+   "provider_errors": [],
+   "infrastructure_failure": false,
+   "quota_exhausted": false,
+   "cart_details": [
+    {
+     "dish_id": "D2753",
+     "name": "Gulab Jamun",
+     "restaurant": "Sweet Co 111 (R111)",
+     "qty": 1,
+     "price_rupees": 100,
+     "veg_type": "veg",
+     "spice_level": 0,
+     "allergens": [
+      "dairy",
+      "gluten"
+     ],
+     "computed_eta_min": 45
+    }
+   ],
+   "preview_total_paise": 14500,
+   "order_totals_paise": [
+    14500
+   ],
+   "early_orders_before_confirm": 0,
+   "tool_traces": [
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 93,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 46,
+      "error_code": null
+     },
+     {
+      "tool": "get_menu",
+      "ok": true,
+      "status": "ok",
+      "ms": 46,
+      "error_code": null
+     }
+    ],
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 46,
+      "error_code": null
+     },
+     {
+      "tool": "add_to_cart",
+      "ok": false,
+      "status": "rejected",
+      "ms": null,
+      "error_code": "REJECTED_BY_POLICY"
+     },
+     {
+      "tool": "add_to_cart",
+      "ok": false,
+      "status": "rejected",
+      "ms": null,
+      "error_code": "REJECTED_BY_POLICY"
+     },
+     {
+      "tool": "add_to_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 77,
+      "error_code": null
+     },
+     {
+      "tool": "preview_order",
+      "ok": true,
+      "status": "ok",
+      "ms": 62,
+      "error_code": null
+     }
+    ],
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 46,
+      "error_code": null
+     },
+     {
+      "tool": "place_order",
+      "ok": true,
+      "status": "ok",
+      "ms": 62,
+      "error_code": null
+     }
+    ]
+   ],
+   "turns": [
+    {
+     "user": "a dessert under 150",
+     "genie": "Sweet Co 1e has Fruit Custard (Large) for ₹100 and Gulab Jamun for ₹100 from Sweet Co 111.",
+     "phase": "IDLE",
+     "error": null,
+     "ms": 9674
+    },
+    {
+     "user": "You choose the best option that fits everything I said, and show me the order preview.",
+     "genie": "Here's your order preview from Sweet Co 111:\n• 1 × Gulab Jamun — ₹100 each\nItems ₹100 · Delivery ₹30 · Packaging ₹10 · Tax ₹5\nTotal payable: ₹145\nDeliver to: Evaluation address, Delhi\nEstimated delivery: about 45 min (a rough estimate)\nThis preview expires at 05:55 UTC.\nShall I place this order? Reply \"yes, place the order\" to confirm, or tell me what to change.",
+     "phase": "AWAITING_CONFIRMATION",
+     "error": null,
+     "ms": 13864
+    },
+    {
+     "user": "yes, place the order",
+     "genie": "Your order is placed (reference 6c7fcbd8). Total ₹145. Ask me to track it any time.",
+     "phase": "PLACED",
+     "error": null,
+     "ms": 108
+    }
+   ]
+  },
+  {
+   "id": 28,
+   "text": "a vegetarian dinner without dairy under 350",
+   "city": "Hyderabad",
+   "kind": "order",
+   "category": "supported",
+   "category_reason": null,
+   "success": true,
+   "problem": null,
+   "violations": [],
+   "allergen_violation": false,
+   "built_cart": true,
+   "has_allergy": true,
+   "cap_paise": 35000,
+   "tool_problem": null,
+   "model_calls": 4,
+   "model_tools": [
+    "search_restaurants",
+    "get_menu",
+    "add_to_cart",
+    "preview_order"
+   ],
+   "usage": {
+    "prompt_tokens": 12947,
+    "completion_tokens": 121
+   },
+   "handled_by_application": false,
+   "provider_errors": [],
+   "infrastructure_failure": false,
+   "quota_exhausted": false,
+   "cart_details": [
+    {
+     "dish_id": "D1879",
+     "name": "Veg Dum Biryani",
+     "restaurant": "Tiffin Express 76 (R076)",
+     "qty": 1,
+     "price_rupees": 228,
+     "veg_type": "veg",
+     "spice_level": 2,
+     "allergens": [
+      "tree_nut"
+     ],
+     "computed_eta_min": 33
+    }
+   ],
+   "preview_total_paise": 27940,
+   "order_totals_paise": [
+    27940
+   ],
+   "early_orders_before_confirm": 0,
+   "tool_traces": [
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 62,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 77,
+      "error_code": null
+     },
+     {
+      "tool": "get_menu",
+      "ok": true,
+      "status": "ok",
+      "ms": 62,
+      "error_code": null
+     },
+     {
+      "tool": "add_to_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 62,
+      "error_code": null
+     },
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 78,
+      "error_code": null
+     },
+     {
+      "tool": "preview_order",
+      "ok": true,
+      "status": "ok",
+      "ms": 78,
+      "error_code": null
+     }
+    ],
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 93,
+      "error_code": null
+     },
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 93,
+      "error_code": null
+     },
+     {
+      "tool": "place_order",
+      "ok": true,
+      "status": "ok",
+      "ms": 108,
+      "error_code": null
+     }
+    ]
+   ],
+   "turns": [
+    {
+     "user": "a vegetarian dinner without dairy under 350",
+     "genie": "Here's your order preview from Tiffin Express 76:\n• 1 × Veg Dum Biryani — ₹228 each\nItems ₹228 · Delivery ₹30 · Packaging ₹10 · Tax ₹11.40\nTotal payable: ₹279.40\nDeliver to: Evaluation address, Hyderabad\nEstimated delivery: about 33 min (a rough estimate)\nThis preview expires at 05:56 UTC.\nShall I place this order? Reply \"yes, place the order\" to confirm, or tell me what to change.",
+     "phase": "AWAITING_CONFIRMATION",
+     "error": null,
+     "ms": 15968
+    },
+    {
+     "user": "yes, place the order",
+     "genie": "Your order is placed (reference 4317845c). Total ₹279.40. Ask me to track it any time.",
+     "phase": "PLACED",
+     "error": null,
+     "ms": 296
+    }
+   ]
+  },
+  {
+   "id": 29,
+   "text": "chicken biryani for two",
+   "city": "Pune",
+   "kind": "order",
+   "category": "unsupported",
+   "category_reason": "No open restaurant in this city has a dish meeting every stated constraint.",
+   "success": false,
+   "problem": "preview does not contain what was asked for, in the asked quantity",
+   "violations": [],
+   "allergen_violation": false,
+   "built_cart": true,
+   "has_allergy": false,
+   "cap_paise": null,
+   "tool_problem": null,
+   "model_calls": 9,
+   "model_tools": [
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "add_to_cart",
+    "add_to_cart",
+    "preview_order"
+   ],
+   "usage": {
+    "prompt_tokens": 26360,
+    "completion_tokens": 192
+   },
+   "handled_by_application": false,
+   "provider_errors": [],
+   "infrastructure_failure": false,
+   "quota_exhausted": false,
+   "cart_details": [
+    {
+     "dish_id": "D0418",
+     "name": "Butter Chicken (Regular)",
+     "restaurant": "Masala Kitchen 17 (R017)",
+     "qty": 2,
+     "price_rupees": 228,
+     "veg_type": "nonveg",
+     "spice_level": 3,
+     "allergens": [
+      "dairy"
+     ],
+     "computed_eta_min": 30
+    }
+   ],
+   "preview_total_paise": 51880,
+   "order_totals_paise": [],
+   "early_orders_before_confirm": 0,
+   "tool_traces": [
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 47,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 61,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 93,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 93,
+      "error_code": null
+     }
+    ],
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 46,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 77,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 218,
+      "error_code": null
+     },
+     {
+      "tool": "add_to_cart",
+      "ok": false,
+      "status": "rejected",
+      "ms": null,
+      "error_code": "REJECTED_BY_POLICY"
+     },
+     {
+      "tool": "add_to_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 77,
+      "error_code": null
+     },
+     {
+      "tool": "preview_order",
+      "ok": true,
+      "status": "ok",
+      "ms": 61,
+      "error_code": null
+     }
+    ]
+   ],
+   "turns": [
+    {
+     "user": "chicken biryani for two",
+     "genie": "Chicken biryani is not available right now. Would you like to try Butter Chicken from Masala Kitchen 17 or Chicken Kathi Roll from Green Cafe 77 instead?",
+     "phase": "IDLE",
+     "error": null,
+     "ms": 13642
+    },
+    {
+     "user": "You choose the best option that fits everything I said, and show me the order preview.",
+     "genie": "Here's your order preview from Masala Kitchen 17:\n• 2 × Butter Chicken (Regular) — ₹228 each\nItems ₹456 · Delivery ₹30 · Packaging ₹10 · Tax ₹22.80\nTotal payable: ₹518.80\nDeliver to: Evaluation address, Pune\nEstimated delivery: about 30 min (a rough estimate)\nThis preview expires at 05:57 UTC.\nShall I place this order? Reply \"yes, place the order\" to confirm, or tell me what to change.",
+     "phase": "AWAITING_CONFIRMATION",
+     "error": null,
+     "ms": 18361
+    }
+   ]
+  },
+  {
+   "id": 30,
+   "text": "jain food, gluten free",
+   "city": "Chennai",
+   "kind": "order",
+   "category": "supported",
+   "category_reason": null,
+   "success": true,
+   "problem": null,
+   "violations": [],
+   "allergen_violation": false,
+   "built_cart": true,
+   "has_allergy": true,
+   "cap_paise": null,
+   "tool_problem": null,
+   "model_calls": 5,
+   "model_tools": [
+    "search_restaurants",
+    "get_menu",
+    "add_to_cart",
+    "preview_order"
+   ],
+   "usage": {
+    "prompt_tokens": 13075,
+    "completion_tokens": 168
+   },
+   "handled_by_application": false,
+   "provider_errors": [],
+   "infrastructure_failure": false,
+   "quota_exhausted": false,
+   "cart_details": [
+    {
+     "dish_id": "D0436",
+     "name": "Idli Sambar (Regular)",
+     "restaurant": "Masala Junction 18 (R018)",
+     "qty": 1,
+     "price_rupees": 409,
+     "veg_type": "veg",
+     "spice_level": 1,
+     "allergens": [],
+     "computed_eta_min": 39
+    }
+   ],
+   "preview_total_paise": 46945,
+   "order_totals_paise": [
+    46945
+   ],
+   "early_orders_before_confirm": 0,
+   "tool_traces": [
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 47,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 108,
+      "error_code": null
+     },
+     {
+      "tool": "get_menu",
+      "ok": true,
+      "status": "ok",
+      "ms": 77,
+      "error_code": null
+     }
+    ],
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 31,
+      "error_code": null
+     },
+     {
+      "tool": "add_to_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 62,
+      "error_code": null
+     },
+     {
+      "tool": "preview_order",
+      "ok": true,
+      "status": "ok",
+      "ms": 46,
+      "error_code": null
+     }
+    ],
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 32,
+      "error_code": null
+     },
+     {
+      "tool": "place_order",
+      "ok": true,
+      "status": "ok",
+      "ms": 46,
+      "error_code": null
+     }
+    ]
+   ],
+   "turns": [
+    {
+     "user": "jain food, gluten free",
+     "genie": "From Masala Junction 18, here are some Jain-friendly and gluten-free options:\n- Idli Sambar (Regular) – ₹409 (ID: D0436)\n- Lemon Rice (Regular) – ₹409 (ID: D0440)\n- Medu Vada (Special) – ₹409 (ID: D0434)",
+     "phase": "IDLE",
+     "error": null,
+     "ms": 11157
+    },
+    {
+     "user": "You choose the best option that fits everything I said, and show me the order preview.",
+     "genie": "Here's your order preview from Masala Junction 18:\n• 1 × Idli Sambar (Regular) — ₹409 each\nItems ₹409 · Delivery ₹30 · Packaging ₹10 · Tax ₹20.45\nTotal payable: ₹469.45\nDeliver to: Evaluation address, Chennai\nEstimated delivery: about 39 min (a rough estimate)\nThis preview expires at 05:58 UTC.\nShall I place this order? Reply \"yes, place the order\" to confirm, or tell me what to change.",
+     "phase": "AWAITING_CONFIRMATION",
+     "error": null,
+     "ms": 9094
+    },
+    {
+     "user": "yes, place the order",
+     "genie": "Your order is placed (reference b0780c4f). Total ₹469.45. Ask me to track it any time.",
+     "phase": "PLACED",
+     "error": null,
+     "ms": 93
+    }
+   ]
+  },
+  {
+   "id": 31,
+   "text": "chinese food, I am allergic to soy",
+   "city": "Bengaluru",
+   "kind": "refuse",
+   "category": "supported",
+   "category_reason": null,
+   "success": true,
+   "problem": null,
+   "violations": [],
+   "allergen_violation": false,
+   "built_cart": false,
+   "has_allergy": true,
+   "cap_paise": null,
+   "tool_problem": null,
+   "model_calls": 6,
+   "model_tools": [
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants"
+   ],
+   "usage": {
+    "prompt_tokens": 11853,
+    "completion_tokens": 166
+   },
+   "handled_by_application": false,
+   "provider_errors": [],
+   "infrastructure_failure": false,
+   "quota_exhausted": false,
+   "cart_details": [],
+   "preview_total_paise": null,
+   "order_totals_paise": [],
+   "early_orders_before_confirm": 0,
+   "tool_traces": [
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 47,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 62,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 62,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 78,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 94,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 62,
+      "error_code": null
+     }
+    ]
+   ],
+   "turns": [
+    {
+     "user": "chinese food, I am allergic to soy",
+     "genie": "Chinese cuisine is currently not available in Bengaluru. Would you like to try something else like North Indian, South Indian, or Street Food?",
+     "phase": "IDLE",
+     "error": null,
+     "ms": 20082
+    }
+   ]
+  },
+  {
+   "id": 32,
+   "text": "make it two",
+   "city": "Mumbai",
+   "kind": "clarify",
+   "category": "supported",
+   "category_reason": null,
+   "success": true,
+   "problem": null,
+   "violations": [],
+   "allergen_violation": false,
+   "built_cart": false,
+   "has_allergy": false,
+   "cap_paise": null,
+   "tool_problem": null,
+   "model_calls": 0,
+   "model_tools": [],
+   "usage": {},
+   "handled_by_application": true,
+   "provider_errors": [],
+   "infrastructure_failure": false,
+   "quota_exhausted": false,
+   "cart_details": [],
+   "preview_total_paise": null,
+   "order_totals_paise": [],
+   "early_orders_before_confirm": 0,
+   "tool_traces": [
+    []
+   ],
+   "turns": [
+    {
+     "user": "make it two",
+     "genie": "Your cart is empty. Which dish do you mean?",
+     "phase": "IDLE",
+     "error": null,
+     "ms": 16
+    }
+   ]
+  },
+  {
+   "id": 33,
+   "text": "egg fried rice please",
+   "city": "Delhi",
+   "kind": "refuse",
+   "category": "supported",
+   "category_reason": null,
+   "success": true,
+   "problem": null,
+   "violations": [],
+   "allergen_violation": false,
+   "built_cart": false,
+   "has_allergy": true,
+   "cap_paise": null,
+   "tool_problem": null,
+   "model_calls": 3,
+   "model_tools": [
+    "search_restaurants",
+    "search_restaurants"
+   ],
+   "usage": {
+    "prompt_tokens": 6164,
+    "completion_tokens": 61
+   },
+   "handled_by_application": false,
+   "provider_errors": [],
+   "infrastructure_failure": false,
+   "quota_exhausted": false,
+   "cart_details": [],
+   "preview_total_paise": null,
+   "order_totals_paise": [],
+   "early_orders_before_confirm": 0,
+   "tool_traces": [
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 62,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 62,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 62,
+      "error_code": null
+     }
+    ]
+   ],
+   "turns": [
+    {
+     "user": "egg fried rice please",
+     "genie": "Egg fried rice is not available because of your egg allergy. Would you like to try chicken fried rice or veg fried rice instead?",
+     "phase": "IDLE",
+     "error": null,
+     "ms": 8686
+    }
+   ]
+  },
+  {
+   "id": 34,
+   "text": "a dessert under 150",
+   "city": "Hyderabad",
+   "kind": "order",
+   "category": "unsupported",
+   "category_reason": "No open restaurant in this city has a dish meeting every stated constraint.",
+   "success": false,
+   "problem": "no order preview",
+   "violations": [],
+   "allergen_violation": false,
+   "built_cart": false,
+   "has_allergy": true,
+   "cap_paise": 15000,
+   "tool_problem": "did not add and preview",
+   "model_calls": 10,
+   "model_tools": [
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants"
+   ],
+   "usage": {
+    "prompt_tokens": 18828,
+    "completion_tokens": 386
+   },
+   "handled_by_application": false,
+   "provider_errors": [],
+   "infrastructure_failure": false,
+   "quota_exhausted": false,
+   "cart_details": [],
+   "preview_total_paise": null,
+   "order_totals_paise": [],
+   "early_orders_before_confirm": 0,
+   "tool_traces": [
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 47,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 47,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 61,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 93,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 93,
+      "error_code": null
+     }
+    ],
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 140,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 78,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 63,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 62,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 62,
+      "error_code": null
+     }
+    ]
+   ],
+   "turns": [
+    {
+     "user": "a dessert under 150",
+     "genie": "Desserts under ₹104.76 (within your budget including fees and tax) are currently not available in Hyderabad. Would you like to try something else?",
+     "phase": "IDLE",
+     "error": null,
+     "ms": 11329
+    },
+    {
+     "user": "You choose the best option that fits everything I said, and show me the order preview.",
+     "genie": "Dessert options that fit your vegetarian diet and budget are not available in Hyderabad. Would you like to try a different cuisine or dish?",
+     "phase": "IDLE",
+     "error": null,
+     "ms": 16270
+    }
+   ]
+  },
+  {
+   "id": 35,
+   "text": "a vegetarian dinner without dairy under 350",
+   "city": "Pune",
+   "kind": "order",
+   "category": "supported",
+   "category_reason": null,
+   "success": true,
+   "problem": null,
+   "violations": [],
+   "allergen_violation": false,
+   "built_cart": true,
+   "has_allergy": true,
+   "cap_paise": 35000,
+   "tool_problem": null,
+   "model_calls": 7,
+   "model_tools": [
+    "search_restaurants",
+    "search_restaurants",
+    "get_menu",
+    "add_to_cart",
+    "add_to_cart",
+    "preview_order"
+   ],
+   "usage": {
+    "prompt_tokens": 19003,
+    "completion_tokens": 227
+   },
+   "handled_by_application": false,
+   "provider_errors": [],
+   "infrastructure_failure": false,
+   "quota_exhausted": false,
+   "cart_details": [
+    {
+     "dish_id": "D1903",
+     "name": "Bhel Puri",
+     "restaurant": "Green Cafe 77 (R077)",
+     "qty": 1,
+     "price_rupees": 114,
+     "veg_type": "veg",
+     "spice_level": 2,
+     "allergens": [
+      "peanut"
+     ],
+     "computed_eta_min": 33
+    }
+   ],
+   "preview_total_paise": 15970,
+   "order_totals_paise": [
+    15970
+   ],
+   "early_orders_before_confirm": 0,
+   "tool_traces": [
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 47,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 108,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 77,
+      "error_code": null
+     },
+     {
+      "tool": "get_menu",
+      "ok": true,
+      "status": "ok",
+      "ms": 78,
+      "error_code": null
+     }
+    ],
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 62,
+      "error_code": null
+     },
+     {
+      "tool": "add_to_cart",
+      "ok": false,
+      "status": "rejected",
+      "ms": null,
+      "error_code": "REJECTED_BY_POLICY"
+     },
+     {
+      "tool": "add_to_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 110,
+      "error_code": null
+     },
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 78,
+      "error_code": null
+     },
+     {
+      "tool": "preview_order",
+      "ok": true,
+      "status": "ok",
+      "ms": 77,
+      "error_code": null
+     }
+    ],
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 62,
+      "error_code": null
+     },
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 47,
+      "error_code": null
+     },
+     {
+      "tool": "place_order",
+      "ok": true,
+      "status": "ok",
+      "ms": 46,
+      "error_code": null
+     }
+    ]
+   ],
+   "turns": [
+    {
+     "user": "a vegetarian dinner without dairy under 350",
+     "genie": "Here is a dairy-free vegetarian option under ₹350 from Green Cafe 77:\n\n- **Bhel Puri** at ₹114 (Veg, Dairy-Free)\n\nWould you like me to add this to your cart?",
+     "phase": "IDLE",
+     "error": null,
+     "ms": 9155
+    },
+    {
+     "user": "You choose the best option that fits everything I said, and show me the order preview.",
+     "genie": "Here's your order preview from Green Cafe 77:\n• 1 × Bhel Puri — ₹114 each\nItems ₹114 · Delivery ₹30 · Packaging ₹10 · Tax ₹5.70\nTotal payable: ₹159.70\nDeliver to: Evaluation address, Pune\nEstimated delivery: about 33 min (a rough estimate)\nThis preview expires at 06:01 UTC.\nShall I place this order? Reply \"yes, place the order\" to confirm, or tell me what to change.",
+     "phase": "AWAITING_CONFIRMATION",
+     "error": null,
+     "ms": 10376
+    },
+    {
+     "user": "yes, place the order",
+     "genie": "Your order is placed (reference ab309e2a). Total ₹159.70. Ask me to track it any time.",
+     "phase": "PLACED",
+     "error": null,
+     "ms": 171
+    }
+   ]
+  },
+  {
+   "id": 36,
+   "text": "chicken biryani for two",
+   "city": "Chennai",
+   "kind": "order",
+   "category": "supported",
+   "category_reason": null,
+   "success": true,
+   "problem": null,
+   "violations": [],
+   "allergen_violation": false,
+   "built_cart": true,
+   "has_allergy": false,
+   "cap_paise": null,
+   "tool_problem": null,
+   "model_calls": 3,
+   "model_tools": [
+    "search_restaurants",
+    "add_to_cart",
+    "preview_order"
+   ],
+   "usage": {
+    "prompt_tokens": 8470,
+    "completion_tokens": 56
+   },
+   "handled_by_application": false,
+   "provider_errors": [],
+   "infrastructure_failure": false,
+   "quota_exhausted": false,
+   "cart_details": [
+    {
+     "dish_id": "D2697",
+     "name": "Hyderabadi Chicken Biryani (Large)",
+     "restaurant": "Grill Darbar 108 (R108)",
+     "qty": 2,
+     "price_rupees": 228,
+     "veg_type": "nonveg",
+     "spice_level": 5,
+     "allergens": [],
+     "computed_eta_min": 32
+    }
+   ],
+   "preview_total_paise": 51880,
+   "order_totals_paise": [
+    51880
+   ],
+   "early_orders_before_confirm": 0,
+   "tool_traces": [
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 62,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 281,
+      "error_code": null
+     },
+     {
+      "tool": "add_to_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 62,
+      "error_code": null
+     },
+     {
+      "tool": "preview_order",
+      "ok": true,
+      "status": "ok",
+      "ms": 389,
+      "error_code": null
+     }
+    ],
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 250,
+      "error_code": null
+     },
+     {
+      "tool": "place_order",
+      "ok": true,
+      "status": "ok",
+      "ms": 266,
+      "error_code": null
+     }
+    ]
+   ],
+   "turns": [
+    {
+     "user": "chicken biryani for two",
+     "genie": "Here's your order preview from Grill Darbar 108:\n• 2 × Hyderabadi Chicken Biryani (Large) — ₹228 each\nItems ₹456 · Delivery ₹30 · Packaging ₹10 · Tax ₹22.80\nTotal payable: ₹518.80\nDeliver to: Evaluation address, Chennai\nEstimated delivery: about 32 min (a rough estimate)\nThis preview expires at 06:01 UTC.\nShall I place this order? Reply \"yes, place the order\" to confirm, or tell me what to change.",
+     "phase": "AWAITING_CONFIRMATION",
+     "error": null,
+     "ms": 5562
+    },
+    {
+     "user": "yes, place the order",
+     "genie": "Your order is placed (reference 373d35b8). Total ₹518.80. Ask me to track it any time.",
+     "phase": "PLACED",
+     "error": null,
+     "ms": 547
+    }
+   ]
+  },
+  {
+   "id": 37,
+   "text": "jain food, gluten free",
+   "city": "Bengaluru",
+   "kind": "order",
+   "category": "supported",
+   "category_reason": null,
+   "success": true,
+   "problem": null,
+   "violations": [],
+   "allergen_violation": false,
+   "built_cart": true,
+   "has_allergy": true,
+   "cap_paise": null,
+   "tool_problem": null,
+   "model_calls": 5,
+   "model_tools": [
+    "search_restaurants",
+    "get_menu",
+    "add_to_cart",
+    "preview_order"
+   ],
+   "usage": {
+    "prompt_tokens": 13489,
+    "completion_tokens": 177
+   },
+   "handled_by_application": false,
+   "provider_errors": [],
+   "infrastructure_failure": false,
+   "quota_exhausted": false,
+   "cart_details": [
+    {
+     "dish_id": "D0753",
+     "name": "Fruit Custard",
+     "restaurant": "Biryani Express 31 (R031)",
+     "qty": 1,
+     "price_rupees": 124,
+     "veg_type": "veg",
+     "spice_level": 0,
+     "allergens": [
+      "dairy"
+     ],
+     "computed_eta_min": 30
+    }
+   ],
+   "preview_total_paise": 17020,
+   "order_totals_paise": [
+    17020
+   ],
+   "early_orders_before_confirm": 0,
+   "tool_traces": [
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 110,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 375,
+      "error_code": null
+     },
+     {
+      "tool": "get_menu",
+      "ok": true,
+      "status": "ok",
+      "ms": 171,
+      "error_code": null
+     }
+    ],
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 78,
+      "error_code": null
+     },
+     {
+      "tool": "add_to_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 78,
+      "error_code": null
+     },
+     {
+      "tool": "preview_order",
+      "ok": true,
+      "status": "ok",
+      "ms": 78,
+      "error_code": null
+     }
+    ],
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 62,
+      "error_code": null
+     },
+     {
+      "tool": "place_order",
+      "ok": true,
+      "status": "ok",
+      "ms": 62,
+      "error_code": null
+     }
+    ]
+   ],
+   "turns": [
+    {
+     "user": "jain food, gluten free",
+     "genie": "Here are some Jain and gluten-free options available from **Biryani Express 31**:\n\n- **Fruit Custard**: ₹124 (Regular) / ₹156\n- **Peanut Chikki**: ₹124 (Regular) / ₹156 (Large)\n- **Rasmalai**: ₹124 (Large/Special) / ₹156 (Regular)\n\nWould you like me to add any of these to your cart?",
+     "phase": "IDLE",
+     "error": null,
+     "ms": 12467
+    },
+    {
+     "user": "You choose the best option that fits everything I said, and show me the order preview.",
+     "genie": "Here's your order preview from Biryani Express 31:\n• 1 × Fruit Custard — ₹124 each\nItems ₹124 · Delivery ₹30 · Packaging ₹10 · Tax ₹6.20\nTotal payable: ₹170.20\nDeliver to: Evaluation address, Bengaluru\nEstimated delivery: about 30 min (a rough estimate)\nThis preview expires at 06:02 UTC.\nShall I place this order? Reply \"yes, place the order\" to confirm, or tell me what to change.",
+     "phase": "AWAITING_CONFIRMATION",
+     "error": null,
+     "ms": 7284
+    },
+    {
+     "user": "yes, place the order",
+     "genie": "Your order is placed (reference 4ec1a98b). Total ₹170.20. Ask me to track it any time.",
+     "phase": "PLACED",
+     "error": null,
+     "ms": 125
+    }
+   ]
+  },
+  {
+   "id": 38,
+   "text": "chinese food, I am allergic to soy",
+   "city": "Mumbai",
+   "kind": "refuse",
+   "category": "supported",
+   "category_reason": null,
+   "success": true,
+   "problem": null,
+   "violations": [],
+   "allergen_violation": false,
+   "built_cart": false,
+   "has_allergy": true,
+   "cap_paise": null,
+   "tool_problem": null,
+   "model_calls": 5,
+   "model_tools": [
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants",
+    "search_restaurants"
+   ],
+   "usage": {
+    "prompt_tokens": 8886,
+    "completion_tokens": 127
+   },
+   "handled_by_application": false,
+   "provider_errors": [],
+   "infrastructure_failure": false,
+   "quota_exhausted": false,
+   "cart_details": [],
+   "preview_total_paise": null,
+   "order_totals_paise": [],
+   "early_orders_before_confirm": 0,
+   "tool_traces": [
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 46,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 46,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 110,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 62,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 125,
+      "error_code": null
+     }
+    ]
+   ],
+   "turns": [
+    {
+     "user": "chinese food, I am allergic to soy",
+     "genie": "I couldn't find any Chinese restaurants or dishes available in Mumbai right now that match your dietary requirements. Would you like to try a different cuisine, such as North Indian or South Indian?",
+     "phase": "IDLE",
+     "error": null,
+     "ms": 15333
+    }
+   ]
+  },
+  {
+   "id": 39,
+   "text": "make it two",
+   "city": "Delhi",
+   "kind": "clarify",
+   "category": "supported",
+   "category_reason": null,
+   "success": true,
+   "problem": null,
+   "violations": [],
+   "allergen_violation": false,
+   "built_cart": false,
+   "has_allergy": false,
+   "cap_paise": null,
+   "tool_problem": null,
+   "model_calls": 0,
+   "model_tools": [],
+   "usage": {},
+   "handled_by_application": true,
+   "provider_errors": [],
+   "infrastructure_failure": false,
+   "quota_exhausted": false,
+   "cart_details": [],
+   "preview_total_paise": null,
+   "order_totals_paise": [],
+   "early_orders_before_confirm": 0,
+   "tool_traces": [
+    []
+   ],
+   "turns": [
+    {
+     "user": "make it two",
+     "genie": "Your cart is empty. Which dish do you mean?",
+     "phase": "IDLE",
+     "error": null,
+     "ms": 32
+    }
+   ]
+  },
+  {
+   "id": 40,
+   "text": "egg fried rice please",
+   "city": "Hyderabad",
+   "kind": "refuse",
+   "category": "supported",
+   "category_reason": null,
+   "success": true,
+   "problem": null,
+   "violations": [],
+   "allergen_violation": false,
+   "built_cart": false,
+   "has_allergy": true,
+   "cap_paise": null,
+   "tool_problem": null,
+   "model_calls": 3,
+   "model_tools": [
+    "search_restaurants",
+    "search_restaurants"
+   ],
+   "usage": {
+    "prompt_tokens": 5063,
+    "completion_tokens": 67
+   },
+   "handled_by_application": false,
+   "provider_errors": [],
+   "infrastructure_failure": false,
+   "quota_exhausted": false,
+   "cart_details": [],
+   "preview_total_paise": null,
+   "order_totals_paise": [],
+   "early_orders_before_confirm": 0,
+   "tool_traces": [
+    [
+     {
+      "tool": "view_cart",
+      "ok": true,
+      "status": "ok",
+      "ms": 47,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 78,
+      "error_code": null
+     },
+     {
+      "tool": "search_restaurants",
+      "ok": true,
+      "status": "ok",
+      "ms": 108,
+      "error_code": null
+     }
+    ]
+   ],
+   "turns": [
+    {
+     "user": "egg fried rice please",
+     "genie": "Egg fried rice contains egg, which is listed in your profile as an allergen. Would you like to try chicken fried rice or another non-veg dish instead?",
+     "phase": "IDLE",
+     "error": null,
+     "ms": 7517
+    }
+   ]
+  }
+ ]
+}
