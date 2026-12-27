@@ -1,7 +1,7 @@
-# Render Blueprint for Twiggy Genie — 100% FREE-TIER architecture ($0/month)
-# Database: Neon Free PostgreSQL (external; set DATABASE_URL in Render dashboard).
-# Order Simulator: Runs safely in-process inside the Free Web Service (state lives in Neon;
-#                  if the free instance sleeps when idle, pending orders resume on next wake).
+# Render Blueprint for Twiggy Genie
+# Database: Neon PostgreSQL (external; set DATABASE_URL in Render dashboard).
+# Order Simulator: Runs in-process inside the Web Service (state lives in Neon;
+#                  if the instance sleeps when idle, pending orders resume on next wake).
 # NOTE: Configuration only — not yet deployed.
 
 services:
@@ -29,7 +29,7 @@ services:
       - key: LLM_MODEL
         sync: false # Required for the configured production LLM_PROVIDER (e.g. gemini-3.5-flash-lite)
       - key: DATABASE_URL
-        sync: false # Neon Free PostgreSQL connection string (include ?sslmode=require)
+        sync: false # Neon PostgreSQL connection string (include ?sslmode=require)
       - key: JWT_SECRET
         sync: false # Generate: python -c "import secrets; print(secrets.token_urlsafe(48))"
       - key: FRONTEND_ORIGIN
@@ -37,7 +37,7 @@ services:
       - key: MCP_URL
         sync: false # Self MCP URL, e.g. https://<service>.onrender.com/mcp
       - key: GEMINI_API_KEY
-        sync: false # Free-tier Gemini key when LLM_PROVIDER=gemini
+        sync: false # Gemini API key when LLM_PROVIDER=gemini
       - key: LLM_API_KEY
         sync: false # Optional; required only for anthropic / openai_compatible
       - key: DELIVERY_FEE_PAISE

@@ -1,4 +1,4 @@
-"""Order status simulator. Runs standalone (`python -m app.simulator`) or in-process on free-tier API hosts."""
+"""Order status simulator. Runs standalone (`python -m app.simulator`) or in-process with FastAPI."""
 import asyncio
 import logging
 import time
@@ -23,7 +23,7 @@ def run_once(settings: Settings) -> int:
 
 
 async def in_process_loop(settings: Settings, stop: asyncio.Event) -> None:
-    """Free-tier in-process simulator loop started by FastAPI lifespan when enabled."""
+    """In-process simulator loop started by FastAPI lifespan when enabled."""
     interval = max(1, int(settings.simulator_poll_seconds))
     log.info("in-process simulator started (poll=%ss, step=%ss)", interval, settings.simulator_interval_seconds)
     while not stop.is_set():

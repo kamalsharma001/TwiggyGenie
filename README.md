@@ -2,7 +2,7 @@
 
 AI-powered food ordering platform built with the Model Context Protocol (MCP).
 
-**Live Demo:** `https://twiggy-platform.vercel.app` *(intended deployment URL — verify spelling/domain once deployed)*  
+**Live Demo:** [https://twiggy-platform.vercel.app](https://twiggy-platform.vercel.app)  
 **GitHub:** [kamalsharma001/TwiggyGenie](https://github.com/kamalsharma001/TwiggyGenie)
 
 ---
@@ -30,17 +30,17 @@ Twiggy Genie lets users discover restaurants, browse menus, build carts, and pla
 | Smart Meal Composer | Build balanced multi-person meals within dietary and budget constraints |
 | Genie Food Mood | Discover dishes by mood across Comfort, Spicy, Sweet, and Light & Healthy |
 | Security & Auth | Argon2id password hashing, HS256 JWT sessions, server-side logout revocation, per-user isolation |
-| In-Process Simulator | Zero-cost free-tier order status progression backed by Neon PostgreSQL |
+| In-Process Simulator | In-process order status progression backed by Neon PostgreSQL |
 
 ## System Architecture
 
 ```mermaid
 flowchart LR
   User["User / Browser"] --> FE["React 19 + TypeScript + Vite\n(Vercel Hobby)"]
-  FE -- "REST + Bearer JWT" --> API["FastAPI + MCP /mcp\n+ In-Process Simulator\n(Render Free)"]
+  FE -- "REST + Bearer JWT" --> API["FastAPI + MCP /mcp\n+ In-Process Simulator\n(Render)"]
   MCP["External MCP Client"] -- "Streamable HTTP + JWT" --> API
   API -- "Selective fallback" --> LLM["LLM Provider\n(Gemini / Anthropic / OpenAI-compat)"]
-  API --> DB[("PostgreSQL\n(Neon Free)")]
+  API --> DB[("PostgreSQL\n(Neon)")]
 ```
 
 ## Technology Stack
@@ -49,10 +49,10 @@ flowchart LR
 | --- | --- |
 | Frontend | React 19, TypeScript, Vite 8, React Router 7, Lucide Icons, Vitest |
 | Backend | Python 3.12, FastAPI, SQLAlchemy 2.x, Pydantic v2, Alembic |
-| Database | PostgreSQL (`psycopg` 3) — Neon Free |
+| Database | PostgreSQL (`psycopg` 3) — Neon |
 | AI & Protocol | Provider-agnostic LLM abstraction, Official Python MCP SDK (Streamable HTTP) |
 | Auth & Security | Argon2id (`argon2-cffi`), HS256 JWT (`PyJWT`), server-side token revocation |
-| Hosting (Free Tier) | Vercel Hobby (frontend), Render Free Web Service (backend, MCP & simulator) |
+| Hosting | Vercel (frontend), Render (backend, MCP & simulator) |
 
 ## Project Structure
 
@@ -65,7 +65,7 @@ twiggy-genie/
 ├── docs/                  # Architecture, API, MCP, security, testing & deployment guides
 ├── scripts/               # Dataset import & validation utilities
 ├── tests/                 # Root repository checks
-├── render.yaml            # Render Free Blueprint (API + MCP + in-process simulator)
+├── render.yaml            # Render Blueprint (API + MCP + in-process simulator)
 └── docker-compose.yml     # Local PostgreSQL only
 ```
 
@@ -122,12 +122,12 @@ Streamable HTTP endpoint at `/mcp` (Bearer JWT required on every request):
 
 ## Deployment
 
-Configured for **$0/month free-tier hosting** (prepared locally, not yet deployed live):
-- **Frontend:** Vercel Hobby (`frontend/vercel.json`, Root Directory `frontend`, set `VITE_API_BASE_URL`).
-- **Backend + MCP + In-Process Simulator:** Render Free Web Service (`render.yaml`, Root Directory `backend`, `ENABLE_IN_PROCESS_SIMULATOR=true`, health check `/health/ready`, `APP_ENV=production`).
-- **Database:** Neon Free PostgreSQL (use the direct connection URL with `?sslmode=require` for `alembic upgrade head` and `python -m app.db.seed`; `preDeployCommand` is unavailable on Render Free).
+Configured for cloud deployment:
+- **Frontend:** Vercel (`frontend/vercel.json`, Root Directory `frontend`, set `VITE_API_BASE_URL`).
+- **Backend + MCP + In-Process Simulator:** Render Web Service (`render.yaml`, Root Directory `backend`, `ENABLE_IN_PROCESS_SIMULATOR=true`, health check `/health/ready`, `APP_ENV=production`).
+- **Database:** Neon PostgreSQL (use the direct connection URL with `?sslmode=require` for `alembic upgrade head` and `python -m app.db.seed`; `preDeployCommand` is not configured).
 
-*Free-tier notes:* Render Free sleeps after ~15 min idle (~30–60s cold start; landing page wakes via `GET /health/ready`), the in-process simulator pauses during sleep while Neon preserves pending orders, and in-memory rate limits reset on restart.
+*Operational notes:* Render sleeps after ~15 min idle (~30–60s cold start; the landing page wakes it via `GET /health/ready`), the in-process simulator pauses during sleep while Neon preserves pending orders, and in-memory rate limits reset on restart.
 
 ## Author
 

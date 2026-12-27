@@ -1,4 +1,4 @@
-"""Unit tests for the free-tier in-process order simulator."""
+"""Unit tests for the in-process order simulator."""
 import asyncio
 from typing import Any
 

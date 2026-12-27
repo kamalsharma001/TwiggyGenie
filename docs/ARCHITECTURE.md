@@ -13,12 +13,12 @@ The language model interprets intent and selects tools. The backend validates di
 ```mermaid
 flowchart LR
   User["Browser / User"] --> FE["React 19 + TypeScript + Vite\n(Vercel Hobby)"]
-  FE -- "REST + Bearer JWT" --> API["FastAPI + MCP /mcp\n+ In-Process Simulator\n(Render Free)"]
+  FE -- "REST + Bearer JWT" --> API["FastAPI + MCP /mcp\n+ In-Process Simulator\n(Render)"]
   ExtMCP["External MCP Client"] -- "Streamable HTTP + JWT" --> API
   API --> Router["Deterministic Query Processor\n(0 LLM for clear turns)"]
   Router --> Services["Catalog & Commerce Services\n(60s Raw Snapshot Cache)"]
   Router -- "Ambiguous turns" --> LLM["LLM Provider\n(Gemini / Anthropic / OpenAI-compat)"]
-  Services --> DB[("Neon Free PostgreSQL")]
+  Services --> DB[("Neon PostgreSQL")]
   API --> Sim["In-Process Simulator Loop"]
   Sim --> DB
 ```
@@ -45,7 +45,7 @@ twiggy-genie/
 ├── LICENSE
 ├── .gitignore
 ├── .env.example
-├── render.yaml                    # Render Free Blueprint (API + MCP + in-process simulator)
+├── render.yaml                    # Render Blueprint (API + MCP + in-process simulator)
 ├── docker-compose.yml             # Local PostgreSQL only
 ├── frontend/
 │   ├── public/images/dishes/      # 13 optimised local WebP dish & hero assets
@@ -75,8 +75,7 @@ twiggy-genie/
 ├── data/official/                 # restaurants.{csv,json}, dishes.{csv,json}, intents.json, README.md
 ├── docs/                          # Canonical technical guides (5 files)
 ├── scripts/                       # Dataset import & validation utilities
-├── tests/                         # Root repository checks
-└── .github/                       # CI workflow & issue/PR templates
+└── tests/                         # Root repository checks
 ```
 
 ---
@@ -87,7 +86,7 @@ twiggy-genie/
 - **Selective LLM usage:** `backend/app/agent/query_processor.py` resolves clear searches, cheapest selection, price filters, cart view, and preview requests deterministically without invoking the external LLM.
 - **In-process authenticated tool executor:** Internal Genie turns call `service.run_local_tool()` against the authenticated request session with savepoint isolation (`local_tool_executor=True`), while external MCP clients continue using `/mcp`.
 - **60s raw catalogue snapshot cache:** Stores immutable restaurant/dish tuples only (`source` + `source_id` preserved). User-specific diet, allergen, price, ETA, and availability filtering always runs live; cart, preview, checkout pricing, orders, and token revocation are never cached.
-- **Zero-cost free-tier order simulator:** `in_process_loop()` runs inside the Render Free web service when `ENABLE_IN_PROCESS_SIMULATOR=true`, using `with_for_update(skip_locked=True)` and `UNIQUE(order_id, to_status)` for safe restart/concurrency behavior.
+- **In-process order simulator:** `in_process_loop()` runs inside the Render web service when `ENABLE_IN_PROCESS_SIMULATOR=true`, using `with_for_update(skip_locked=True)` and `UNIQUE(order_id, to_status)` for safe restart/concurrency behavior.
 
 ---
 
