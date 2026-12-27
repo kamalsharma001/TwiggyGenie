@@ -45,7 +45,6 @@ app = FastAPI(title="Twiggy Genie API", version="0.6.1", lifespan=lifespan)
 app.router.routes.append(Route("/mcp", endpoint=mcp_asgi))  # exact path; all methods; own auth
 _cors_origins = list(dict.fromkeys([
     get_settings().frontend_origin.rstrip("/"),
-    "https://twiggy-platform.vercel.app",
     "http://localhost:5173",
 ]))
 app.add_middleware(CORSMiddleware, allow_origins=_cors_origins,

@@ -30,7 +30,7 @@ services:
       - key: JWT_SECRET
         sync: false # Generate: python -c "import secrets; print(secrets.token_urlsafe(48))"
       - key: FRONTEND_ORIGIN
-        sync: false # https://twiggy-platform.vercel.app (no trailing slash)
+        sync: false # https://twiggygenie-platform.vercel.app (no trailing slash)
       - key: MCP_URL
         sync: false # Self MCP URL, e.g. https://<service>.onrender.com/mcp
       - key: GEMINI_API_KEY

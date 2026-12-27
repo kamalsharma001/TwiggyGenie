@@ -2,7 +2,7 @@
 
 AI-powered food ordering platform built with the Model Context Protocol (MCP).
 
-**Live Demo:** [https://twiggy-platform.vercel.app](https://twiggy-platform.vercel.app)  
+**Live Demo:** [https://twiggygenie-platform.vercel.app](https://twiggygenie-platform.vercel.app)  
 **GitHub:** [kamalsharma001/TwiggyGenie](https://github.com/kamalsharma001/TwiggyGenie)
 
 ---
